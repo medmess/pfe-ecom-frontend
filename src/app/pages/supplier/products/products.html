@@ -1,0 +1,98 @@
+<div class="products-page">
+  <div class="products-shell">
+
+    <header class="products-header">
+      <div>
+        <h1 class="page-title">🛍️ Shop <span>Products</span></h1>
+        <p class="page-sub">Browse computer parts, check availability, and add items to your cart.</p>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="ghost-btn" (click)="goToDashboard()">Dashboard</button>
+        <button type="button" class="primary-btn" (click)="goToOrders()">
+          My Orders <span *ngIf="cartCount > 0" class="cart-mini-badge">{{ cartCount }}</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <div class="search-wrap">
+        <input
+          [(ngModel)]="search"
+          (input)="applyFilters()"
+          class="search-input"
+          placeholder="Search by name, brand, category..."
+        />
+      </div>
+
+      <div class="filters-scroll">
+        <button
+          type="button"
+          class="filter-chip"
+          *ngFor="let cat of categories"
+          [class.active]="categoryFilter === cat.value"
+          (click)="setCategory(cat.value)"
+        >
+          {{ cat.label }} <span>{{ getProductsCountByCategory(cat.value) }}</span>
+        </button>
+      </div>
+    </section>
+
+    <div class="alert error" *ngIf="errorMsg">
+      ⚠️ {{ errorMsg }}
+    </div>
+
+    <section class="loading-state" *ngIf="isLoading">
+      <div class="spinner"></div>
+      <p>Loading products...</p>
+    </section>
+
+    <section class="empty-state" *ngIf="!isLoading && filteredProducts.length === 0 && !errorMsg">
+      <div class="empty-icon">🧩</div>
+      <h3>No products found</h3>
+      <p>Try another search or category filter.</p>
+      <button type="button" class="primary-btn" (click)="setCategory('all')">Show all products</button>
+    </section>
+
+    <section class="products-grid" *ngIf="!isLoading && filteredProducts.length > 0">
+      <article class="product-card" *ngFor="let product of filteredProducts">
+        <div class="product-media">
+          <div class="product-emoji">{{ product.emoji }}</div>
+        </div>
+
+        <div class="product-body">
+          <div class="product-top">
+            <span class="product-badge" [ngClass]="product.badgeClass" *ngIf="product.badge">
+              {{ product.badge }}
+            </span>
+            <span class="product-brand">{{ product.brand }}</span>
+          </div>
+
+          <h3 class="product-name">{{ product.name }}</h3>
+
+          <p class="product-desc">{{ product.description }}</p>
+
+          <div class="product-meta">
+            <span>{{ product.category }}</span>
+            <span>•</span>
+            <span>Stock: {{ product.stockQuantity }}</span>
+          </div>
+
+          <div class="product-footer">
+            <div class="product-price">{{ product.price | number }} DZD</div>
+
+            <button
+              type="button"
+              class="add-btn"
+              (click)="addToCart(product)"
+              [disabled]="product.stockQuantity <= 0"
+            >
+              {{ product.stockQuantity <= 0 ? 'Unavailable' : 'Add to cart' }}
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+  </div>
+</div>

@@ -1,0 +1,277 @@
+<!-- signup.html — Wahran PC Store (no SMS) -->
+<div class="auth-wrapper">
+
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <div class="brand-section">
+      <div class="brand-logo">
+        <svg viewBox="0 0 44 44" fill="none">
+          <rect x="4" y="10" width="36" height="24" rx="3" stroke="white" stroke-width="2"/>
+          <path d="M14 34v4M30 34v4M10 38h24" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <rect x="8" y="14" width="28" height="16" rx="1" fill="rgba(255,255,255,0.1)"/>
+          <path d="M12 22h8M24 18l4 4-4 4" stroke="#00aaff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1 class="brand-name">Wahran<span>PC</span></h1>
+      <p class="brand-tagline">Store — Oran, Algeria</p>
+      <div class="tech-icons">
+        <div class="tech-icon">🖥️</div>
+        <div class="tech-icon">💾</div>
+        <div class="tech-icon">⚡</div>
+        <div class="tech-icon">🔧</div>
+      </div>
+      <div class="left-features">
+        <div class="feature-item"><div class="feature-dot"></div><span>Customer or Supplier account</span></div>
+        <div class="feature-item"><div class="feature-dot"></div><span>Supplier store listing</span></div>
+        <div class="feature-item"><div class="feature-dot"></div><span>Exclusive member discounts</span></div>
+        <div class="feature-item"><div class="feature-dot"></div><span>Fast delivery across Algeria</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-right">
+    <div class="auth-card">
+
+      <!-- SUCCESS -->
+      <div *ngIf="isSuccess" class="success-step">
+        <div class="success-icon">🎉</div>
+        <h2 class="form-title">Welcome to <span>Wahran PC</span>!</h2>
+        <p class="form-subtitle">
+          Your {{ accountType === 'customer' ? 'customer' : 'supplier' }} account created successfully!
+        </p>
+        <div class="success-badge" *ngIf="accountType === 'supplier'">
+          🏪 Your store is under review — we'll notify you within 24h
+        </div>
+        <a routerLink="/login" class="btn-submit" style="text-decoration:none; display:flex; align-items:center; justify-content:center; margin-top: 24px;">
+          ⚡ Go to Sign In
+        </a>
+      </div>
+
+      <!-- FORM -->
+      <div *ngIf="!isSuccess">
+        <div class="form-header">
+          <h2 class="form-title">Create <span>Account</span></h2>
+          <p class="form-subtitle">Join the Wahran PC Store community</p>
+        </div>
+
+        <!-- TYPE TOGGLE -->
+        <div class="type-toggle">
+          <button type="button" class="type-btn" [class.active]="accountType === 'customer'" (click)="setType('customer')">
+            <span class="type-icon">🛒</span>
+            <span class="type-label">Customer</span>
+            <span class="type-desc">Buy products</span>
+          </button>
+          <button type="button" class="type-btn" [class.active]="accountType === 'supplier'" (click)="setType('supplier')">
+            <span class="type-icon">🏪</span>
+            <span class="type-label">Supplier</span>
+            <span class="type-desc">Sell products</span>
+          </button>
+        </div>
+
+        <!-- ══ CUSTOMER FORM ══ -->
+        <form *ngIf="accountType === 'customer'" [formGroup]="customerForm" (ngSubmit)="onSubmit()" novalidate>
+
+          <div class="field-group" [class.has-error]="cf['fullName'].invalid && cf['fullName'].touched">
+            <label>Full Name</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <input type="text" formControlName="fullName" placeholder="Your full name"/>
+            </div>
+            <div class="error-msg" *ngIf="cf['fullName'].touched && cf['fullName'].errors">
+              <span *ngIf="cf['fullName'].errors?.['required']">Full name is required</span>
+              <span *ngIf="cf['fullName'].errors?.['minlength']">Minimum 3 characters</span>
+            </div>
+          </div>
+
+          <div class="field-group" [class.has-error]="cf['email'].invalid && cf['email'].touched">
+            <label>Email Address</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <input type="email" formControlName="email" placeholder="you@example.com"/>
+            </div>
+            <div class="error-msg" *ngIf="cf['email'].touched && cf['email'].errors">
+              <span *ngIf="cf['email'].errors?.['required']">Email is required</span>
+              <span *ngIf="cf['email'].errors?.['email']">Invalid email format</span>
+            </div>
+          </div>
+
+          <div class="field-group" [class.has-error]="cf['password'].invalid && cf['password'].touched">
+            <label>Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Min. 8 characters"/>
+              <button type="button" class="toggle-password" (click)="showPassword = !showPassword">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="strength-bar" *ngIf="cf['password'].value">
+              <div class="strength-segment" [class.weak]="getStrength(cf['password'].value) >= 1" [class.medium]="getStrength(cf['password'].value) >= 2" [class.strong]="getStrength(cf['password'].value) >= 3"></div>
+              <div class="strength-segment" [class.medium]="getStrength(cf['password'].value) >= 2" [class.strong]="getStrength(cf['password'].value) >= 3"></div>
+              <div class="strength-segment" [class.strong]="getStrength(cf['password'].value) >= 3"></div>
+            </div>
+            <div class="error-msg" *ngIf="cf['password'].touched && cf['password'].errors">
+              <span *ngIf="cf['password'].errors?.['required']">Password is required</span>
+              <span *ngIf="cf['password'].errors?.['minlength']">Minimum 8 characters</span>
+            </div>
+          </div>
+
+          <div class="field-group" [class.has-error]="customerForm.errors?.['passwordMismatch'] && cf['confirmPassword'].touched">
+            <label>Confirm Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+              <input [type]="showConfirm ? 'text' : 'password'" formControlName="confirmPassword" placeholder="Repeat your password"/>
+              <button type="button" class="toggle-password" (click)="showConfirm = !showConfirm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="error-msg" *ngIf="cf['confirmPassword'].touched && customerForm.errors?.['passwordMismatch']">
+              <span>Passwords do not match</span>
+            </div>
+          </div>
+
+          <div class="terms-group" [class.has-error]="cf['terms'].invalid && cf['terms'].touched">
+            <label class="checkbox-label">
+              <input type="checkbox" formControlName="terms"/>
+              <span class="checkmark"></span>
+              <span>I agree to the <a href="#" class="terms-link">Terms & Conditions</a> and <a href="#" class="terms-link">Privacy Policy</a></span>
+            </label>
+            <div class="error-msg" *ngIf="cf['terms'].touched && cf['terms'].errors">
+              <span>You must accept the terms</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit" [disabled]="isLoading">
+            <div *ngIf="isLoading" class="spinner"></div>
+            <span *ngIf="!isLoading">🚀 Create Account</span>
+            <span *ngIf="isLoading">Creating...</span>
+          </button>
+        </form>
+
+        <!-- ══ SUPPLIER FORM ══ -->
+        <form *ngIf="accountType === 'supplier'" [formGroup]="supplierForm" (ngSubmit)="onSubmit()" novalidate>
+
+          <div class="two-col">
+            <div class="field-group" [class.has-error]="sf['fullName'].invalid && sf['fullName'].touched">
+              <label>Full Name</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input type="text" formControlName="fullName" placeholder="Owner name"/>
+              </div>
+              <div class="error-msg" *ngIf="sf['fullName'].touched && sf['fullName'].errors?.['required']">Required</div>
+            </div>
+
+            <div class="field-group" [class.has-error]="sf['storeName'].invalid && sf['storeName'].touched">
+              <label>Store Name</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                <input type="text" formControlName="storeName" placeholder="Your store name"/>
+              </div>
+              <div class="error-msg" *ngIf="sf['storeName'].touched && sf['storeName'].errors?.['required']">Required</div>
+            </div>
+          </div>
+
+          <div class="field-group" [class.has-error]="sf['email'].invalid && sf['email'].touched">
+            <label>Business Email</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <input type="email" formControlName="email" placeholder="store@example.com"/>
+            </div>
+            <div class="error-msg" *ngIf="sf['email'].touched && sf['email'].errors">
+              <span *ngIf="sf['email'].errors?.['required']">Email required</span>
+              <span *ngIf="sf['email'].errors?.['email']">Invalid email</span>
+            </div>
+          </div>
+
+          <!-- Location -->
+          <div class="location-section">
+            <div class="location-header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0088ff" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>Store Location <span class="optional">(optional)</span></span>
+            </div>
+            <div class="two-col">
+              <div class="field-group">
+                <label>Wilaya</label>
+                <div class="input-wrapper">
+                  <select formControlName="wilaya" class="select-input">
+                    <option value="">Select wilaya</option>
+                    <option value="oran">Oran (31)</option>
+                    <option value="alger">Alger (16)</option>
+                    <option value="constantine">Constantine (25)</option>
+                    <option value="annaba">Annaba (23)</option>
+                    <option value="blida">Blida (09)</option>
+                    <option value="other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-group">
+                <label>Market / Quarter</label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                  <input type="text" formControlName="market" placeholder="e.g. Medina Jedida"/>
+                </div>
+              </div>
+            </div>
+            <div class="field-group">
+              <label>Full Address</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <input type="text" formControlName="address" placeholder="Street, building..."/>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group" [class.has-error]="sf['password'].invalid && sf['password'].touched">
+            <label>Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <input [type]="showPassword ? 'text' : 'password'" formControlName="password" placeholder="Min. 8 characters"/>
+              <button type="button" class="toggle-password" (click)="showPassword = !showPassword">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="error-msg" *ngIf="sf['password'].touched && sf['password'].errors">
+              <span *ngIf="sf['password'].errors?.['required']">Password required</span>
+              <span *ngIf="sf['password'].errors?.['minlength']">Minimum 8 characters</span>
+            </div>
+          </div>
+
+          <div class="field-group" [class.has-error]="supplierForm.errors?.['passwordMismatch'] && sf['confirmPassword'].touched">
+            <label>Confirm Password</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+              <input [type]="showConfirm ? 'text' : 'password'" formControlName="confirmPassword" placeholder="Repeat password"/>
+              <button type="button" class="toggle-password" (click)="showConfirm = !showConfirm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="error-msg" *ngIf="sf['confirmPassword'].touched && supplierForm.errors?.['passwordMismatch']">
+              <span>Passwords do not match</span>
+            </div>
+          </div>
+
+          <div class="terms-group" [class.has-error]="sf['terms'].invalid && sf['terms'].touched">
+            <label class="checkbox-label">
+              <input type="checkbox" formControlName="terms"/>
+              <span class="checkmark"></span>
+              <span>I agree to the <a href="#" class="terms-link">Terms & Conditions</a> and <a href="#" class="terms-link">Supplier Agreement</a></span>
+            </label>
+            <div class="error-msg" *ngIf="sf['terms'].touched && sf['terms'].errors">
+              <span>You must accept the terms</span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit btn-supplier" [disabled]="isLoading">
+            <div *ngIf="isLoading" class="spinner"></div>
+            <span *ngIf="!isLoading">🏪 Register Store</span>
+            <span *ngIf="isLoading">Registering...</span>
+          </button>
+        </form>
+
+        <div class="divider"><span>already have an account?</span></div>
+        <p class="auth-switch"><a routerLink="/login">← Back to Sign In</a></p>
+      </div>
+
+    </div>
+  </div>
+</div>

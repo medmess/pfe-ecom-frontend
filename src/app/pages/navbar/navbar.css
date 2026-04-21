@@ -1,0 +1,64 @@
+/* navbar.css */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
+.navbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px; height: 58px;
+  background: #0d1117;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  position: sticky; top: 0; z-index: 200;
+  font-family: 'Inter', sans-serif;
+  gap: 16px;
+}
+
+.nav-left  { display: flex; align-items: center; gap: 14px; flex-shrink: 0; }
+.nav-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+
+.nav-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.brand { font-family: 'Rajdhani', sans-serif; font-size: 20px; font-weight: 700; color: #fff; letter-spacing: 1px; }
+.brand span { color: #0088ff; }
+
+.role-badge {
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.role-badge.admin    { background: rgba(255,193,7,0.15);  border: 1px solid rgba(255,193,7,0.3);  color: #ffc107; }
+.role-badge.supplier { background: rgba(0,136,255,0.15);  border: 1px solid rgba(0,136,255,0.3);  color: #0088ff; }
+.role-badge.customer { background: rgba(46,213,115,0.15); border: 1px solid rgba(46,213,115,0.3); color: #2ed573; }
+
+.nav-links { display: flex; align-items: center; gap: 2px; flex: 1; justify-content: center; }
+.nav-links a {
+  color: rgba(255,255,255,0.45); text-decoration: none;
+  font-size: 13px; font-weight: 500;
+  padding: 5px 12px; border-radius: 7px; transition: all 0.2s;
+}
+.nav-links a:hover  { color: #fff; background: rgba(255,255,255,0.06); }
+.nav-links a.active { color: #0088ff; background: rgba(0,136,255,0.1); }
+
+.user-pill { display: flex; align-items: center; gap: 8px; }
+
+.avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 13px;
+}
+.avatar.admin    { background: rgba(255,193,7,0.2);  color: #ffc107; }
+.avatar.supplier { background: rgba(0,136,255,0.2);  color: #0088ff; }
+.avatar.customer { background: rgba(46,213,115,0.2); color: #2ed573; }
+
+.user-details { display: flex; flex-direction: column; }
+.uname  { font-size: 13px; font-weight: 600; color: #fff; line-height: 1.2; }
+.uemail { font-size: 11px; color: rgba(255,255,255,0.3); }
+
+.btn-logout {
+  padding: 6px 14px; border-radius: 7px;
+  background: rgba(255,71,87,0.08); border: 1px solid rgba(255,71,87,0.2);
+  color: #ff4757; font-size: 12px; font-weight: 600; cursor: pointer;
+  transition: all 0.2s; font-family: 'Inter', sans-serif; white-space: nowrap;
+}
+.btn-logout:hover { background: rgba(255,71,87,0.18); }
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .uemail { display: none; }
+}

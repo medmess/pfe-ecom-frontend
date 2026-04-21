@@ -1,0 +1,129 @@
+<!-- admin/users/admin-users.html -->
+<app-navbar></app-navbar>
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">👥 Users <span>Management</span></h1>
+      <p class="page-sub">Manage all system accounts</p>
+    </div>
+    <button class="btn-primary"
+            *ngIf="canCreateAdmin"
+            (click)="showModal=true; errorMsg=''">
+      👑 Add Admin
+    </button>
+  </div>
+
+  <!-- Alerts -->
+  <div class="alert success" *ngIf="successMsg">✅ {{ successMsg }}</div>
+  <div class="alert error"   *ngIf="errorMsg && !showModal && !deleteTarget">⚠️ {{ errorMsg }}</div>
+
+  <!-- Loading -->
+  <div class="loading-row" *ngIf="isLoading">
+    <span class="spinner"></span> Loading users...
+  </div>
+
+  <ng-container *ngIf="!isLoading">
+
+    <!-- Stats -->
+    <div class="mini-stats">
+      <div class="mini-stat"       (click)="roleFilter='all';filter()">All <strong>{{ counts.all }}</strong></div>
+      <div class="mini-stat gold"  (click)="roleFilter='admin';filter()">Admins <strong>{{ counts.admin }}</strong></div>
+      <div class="mini-stat blue"  (click)="roleFilter='supplier';filter()">Suppliers <strong>{{ counts.supplier }}</strong></div>
+      <div class="mini-stat green" (click)="roleFilter='customer';filter()">Customers <strong>{{ counts.customer }}</strong></div>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <input [(ngModel)]="search" (input)="filter()"
+             placeholder="🔍 Search name or email..." class="search-input"/>
+      <select [(ngModel)]="roleFilter" (change)="filter()" class="select-sm">
+        <option value="all">All Roles</option>
+        <option value="admin">Admin</option>
+        <option value="supplier">Supplier</option>
+        <option value="customer">Customer</option>
+      </select>
+    </div>
+
+    <!-- Table -->
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr>
+          <th>User</th><th>Email</th><th>Role</th><th>Store</th><th>Action</th>
+        </tr></thead>
+        <tbody>
+          <tr *ngFor="let u of filtered">
+            <td>
+              <div class="user-cell">
+                <div class="av" [ngClass]="getRoleClass(u)">{{ u.fullName?.charAt(0) }}</div>
+                {{ u.fullName }}
+                <span class="lock" *ngIf="u.isProtected" title="Protected admin">🔒</span>
+              </div>
+            </td>
+            <td class="muted">{{ u.email }}</td>
+            <td><span class="role-tag" [ngClass]="getRoleClass(u)">{{ getRole(u) }}</span></td>
+            <td class="muted">{{ u.storeName || '—' }}</td>
+            <td>
+              <button
+                class="btn-del"
+                [disabled]="!canDelete(u)"
+                [title]="getDeleteTooltip(u)"
+                (click)="confirmDelete(u)">
+                {{ canDelete(u) ? '🗑️ Delete' : '🔒' }}
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="filtered.length === 0">
+            <td colspan="5" class="empty-row">No users found.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </ng-container>
+
+  <!-- Delete Confirm Modal -->
+  <div class="overlay" *ngIf="deleteTarget" (click)="deleteTarget=null">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h3>⚠️ Delete User</h3>
+      <p>Delete <strong>{{ deleteTarget.fullName }}</strong>
+         ({{ deleteTarget.email }})? This cannot be undone.</p>
+      <div class="modal-btns">
+        <button class="btn-cancel" (click)="deleteTarget=null">Cancel</button>
+        <button class="btn-danger" (click)="doDelete()">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Admin Modal -->
+  <div class="overlay" *ngIf="showModal && canCreateAdmin" (click)="showModal=false">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h3>👑 New Admin</h3>
+
+      <div class="alert error" *ngIf="errorMsg">⚠️ {{ errorMsg }}</div>
+
+      <div class="mfield">
+        <label>Full Name</label>
+        <input [(ngModel)]="newAdmin.fullName" placeholder="Ex: Ahmed Bensalem"/>
+      </div>
+      <div class="mfield">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="newAdmin.email"
+               placeholder="admin@wahranpc.dz"/>
+      </div>
+      <div class="mfield">
+        <label>Password</label>
+        <input type="password" [(ngModel)]="newAdmin.password"
+               placeholder="Min. 8 characters"/>
+      </div>
+
+      <div class="modal-btns">
+        <button class="btn-cancel" (click)="showModal=false; errorMsg=''">Cancel</button>
+        <button class="btn-gold" [disabled]="isSaving" (click)="addAdmin()">
+          {{ isSaving ? 'Creating...' : 'Add Admin' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

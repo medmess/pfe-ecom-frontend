@@ -1,0 +1,324 @@
+<div class="dash-wrapper">
+  <header class="dash-header">
+    <div class="header-left">
+      <div class="brand-logo-sm">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="10" width="36" height="24" rx="3" stroke="white" stroke-width="2"/>
+          <path d="M14 34v4M30 34v4M10 38h24" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <rect x="8" y="14" width="28" height="16" rx="1" fill="rgba(255,255,255,0.1)"/>
+          <path d="M12 22h8M24 18l4 4-4 4" stroke="#00aaff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="brand-name-sm">Wahran<span>PC</span></span>
+    </div>
+
+    <nav class="dash-nav">
+      <a
+        routerLink="/dashboard"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="nav-link"
+      >
+        Home
+      </a>
+
+      <a
+        routerLink="/products"
+        routerLinkActive="active"
+        class="nav-link"
+      >
+        Products
+      </a>
+
+      <a
+        routerLink="/orders"
+        routerLinkActive="active"
+        class="nav-link"
+      >
+        Orders
+      </a>
+    </nav>
+
+    <div class="header-right">
+      <button class="icon-btn cart-btn" type="button" (click)="toggleCart()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="9" cy="21" r="1"/>
+          <circle cx="20" cy="21" r="1"/>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+        </svg>
+        <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+      </button>
+
+      <button class="icon-btn notif-btn" type="button" (click)="toggleNotifications()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        <span class="notif-dot" *ngIf="hasNotifications"></span>
+      </button>
+
+      <div class="user-menu-wrapper">
+        <button class="avatar-btn" type="button" (click)="toggleUserMenu()">
+          <div class="avatar-circle">{{ userInitials }}</div>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+
+        <div class="user-dropdown" *ngIf="showUserMenu">
+          <div class="dropdown-header">
+            <div class="avatar-circle lg">{{ userInitials }}</div>
+            <div>
+              <p class="dropdown-name">{{ user.fullName }}</p>
+              <p class="dropdown-email">{{ user.email }}</p>
+            </div>
+          </div>
+
+          <div class="dropdown-divider"></div>
+
+          <a routerLink="/orders" class="dropdown-item">📦 My Orders</a>
+          <a routerLink="/products" class="dropdown-item">🛍️ Browse Products</a>
+          <button class="dropdown-item" type="button" disabled>👤 My Profile (soon)</button>
+          <button class="dropdown-item" type="button" disabled>⚙️ Settings (soon)</button>
+
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item logout-item" type="button" (click)="logout()">🚪 Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-main">
+    <div class="welcome-banner">
+      <div class="welcome-text">
+        <h2>Welcome back, <span>{{ user.firstName }}</span> 👋</h2>
+        <p>Explore products, follow your recent orders, and continue shopping smoothly.</p>
+      </div>
+
+      <div class="welcome-stats">
+        <div class="wstat">
+          <span class="wstat-num">{{ stats.totalOrders }}</span>
+          <span class="wstat-lbl">Orders</span>
+        </div>
+        <div class="wstat-divider"></div>
+        <div class="wstat">
+          <span class="wstat-num">{{ stats.inTransit }}</span>
+          <span class="wstat-lbl">In Progress</span>
+        </div>
+        <div class="wstat-divider"></div>
+        <div class="wstat">
+          <span class="wstat-num">{{ featuredProducts.length }}</span>
+          <span class="wstat-lbl">Featured</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="promos-section">
+      <div class="promo-main">
+        <div class="promo-tag">Limited offer</div>
+        <h3>Discover top components from trusted stores</h3>
+        <p>Browse GPUs, CPUs, RAM, storage, and accessories with better visibility and cleaner shopping.</p>
+        <a routerLink="/products" class="promo-cta">Shop now →</a>
+        <div class="promo-glow"></div>
+      </div>
+
+      <div class="promo-side">
+        <div class="promo-small" *ngFor="let promo of sidePromos">
+          <span class="promo-small-tag" [ngClass]="promo.tagClass">{{ promo.tag }}</span>
+          <h4>{{ promo.title }}</h4>
+          <p>{{ promo.subtitle }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-header">
+        <h3 class="section-title">Categories</h3>
+        <a routerLink="/products" class="section-link">View products →</a>
+      </div>
+
+      <div class="categories-grid">
+        <div class="cat-card" *ngFor="let cat of categories" (click)="browseCategory(cat)">
+          <div class="cat-icon">{{ cat.icon }}</div>
+          <div class="cat-name">{{ cat.name }}</div>
+          <div class="cat-count">{{ cat.count }} product(s)</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="featured-products">
+      <div class="section-header">
+        <h3 class="section-title">Featured products</h3>
+        <a routerLink="/products" class="section-link">See all →</a>
+      </div>
+
+      <div class="products-grid">
+        <div class="product-card" *ngFor="let product of featuredProducts">
+          <div class="product-media">
+            <img [src]="product.imageUrl" [alt]="product.name" class="product-cover" />
+          </div>
+
+          <div class="product-info">
+            <div class="product-top">
+              <span
+                class="product-badge"
+                *ngIf="product.badge"
+                [ngClass]="product.badgeClass"
+              >
+                {{ product.badge }}
+              </span>
+
+              <span class="product-brand">{{ product.brand }}</span>
+            </div>
+
+            <p class="product-name">{{ product.name }}</p>
+
+            <div class="store-line">
+              <div class="store-mark">
+                <img
+                  *ngIf="product.storeLogoUrl"
+                  [src]="product.storeLogoUrl"
+                  [alt]="product.storeName"
+                  class="store-logo"
+                />
+                <span *ngIf="!product.storeLogoUrl" class="store-initial">
+                  {{ getStoreInitial(product) }}
+                </span>
+              </div>
+              <span class="store-name">{{ product.storeName }}</span>
+            </div>
+
+            <p class="product-desc">{{ product.description }}</p>
+
+            <div class="product-meta">
+              <span>{{ product.category }}</span>
+              <span>•</span>
+              <span>Stock: {{ product.stockQuantity }}</span>
+            </div>
+
+            <div class="product-pricing">
+              <span class="product-price">{{ product.price | number }} DA</span>
+              <span class="product-old-price" *ngIf="product.oldPrice">
+                {{ product.oldPrice | number }} DA
+              </span>
+            </div>
+
+            <button
+              class="add-to-cart-btn"
+              type="button"
+              (click)="addToCart(product)"
+              [disabled]="product.stockQuantity <= 0"
+            >
+              {{ product.stockQuantity <= 0 ? 'Unavailable' : 'Add to cart' }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <h3 class="section-title">Recent orders</h3>
+        <a routerLink="/orders" class="section-link">View all →</a>
+      </div>
+
+      <div class="orders-table-wrapper">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Items</th>
+              <th>Date</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let order of recentOrders">
+              <td class="order-id">{{ order.id }}</td>
+              <td class="order-items">{{ order.items }}</td>
+              <td class="order-date">{{ order.date }}</td>
+              <td class="order-total">{{ order.total | number }} DA</td>
+              <td>
+                <span class="status-badge" [ngClass]="getStatusClass(order.status)">
+                  {{ order.status }}
+                </span>
+              </td>
+              <td>
+                <button class="details-btn" type="button" routerLink="/orders">Details</button>
+              </td>
+            </tr>
+
+            <tr *ngIf="recentOrders.length === 0">
+              <td colspan="6" style="text-align:center; color:rgba(255,255,255,0.45); padding: 18px;">
+                No recent orders yet.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="cart-overlay" *ngIf="showCart" (click)="toggleCart()"></div>
+
+  <aside class="cart-panel" *ngIf="showCart">
+    <div class="cart-panel-header">
+      <h3>My Cart</h3>
+      <button type="button" class="cart-close-btn" (click)="toggleCart()">✕</button>
+    </div>
+
+    <div class="cart-panel-body" *ngIf="cartItems.length > 0; else emptyCart">
+      <div class="cart-item" *ngFor="let item of cartItems">
+        <div class="cart-item-info">
+          <p class="cart-item-name">{{ item.name }}</p>
+          <p class="cart-item-price">{{ item.price | number }} DA</p>
+        </div>
+
+        <div class="cart-item-actions">
+          <div class="qty-box">
+            <button type="button" (click)="decrease(item)">−</button>
+            <span>{{ item.qty }}</span>
+            <button type="button" (click)="increase(item)">+</button>
+          </div>
+
+          <div class="cart-item-bottom">
+            <span class="cart-line-total">{{ item.price * item.qty | number }} DA</span>
+            <button type="button" class="remove-btn" (click)="removeItem(item)">Remove</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #emptyCart>
+      <div class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Your cart is empty.</p>
+        <span>Add products to continue shopping.</span>
+      </div>
+    </ng-template>
+
+    <div class="cart-panel-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong>{{ cartTotal | number }} DA</strong>
+      </div>
+
+      <p *ngIf="checkoutError" class="cart-error-msg">{{ checkoutError }}</p>
+
+      <div class="cart-footer-actions">
+        <button type="button" class="cart-clear-btn" (click)="clearCart()">Clear</button>
+        <button
+          type="button"
+          class="cart-checkout-btn"
+          (click)="checkout()"
+          [disabled]="cartItems.length === 0 || isCheckingOut"
+        >
+          {{ isCheckingOut ? 'Processing...' : 'Checkout' }}
+        </button>
+      </div>
+    </div>
+  </aside>
+</div>

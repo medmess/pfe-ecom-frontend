@@ -1,0 +1,147 @@
+<app-navbar></app-navbar>
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">👑 Admin <span>Dashboard</span></h1>
+      <p class="page-sub">System overview — Wahran PC Store</p>
+    </div>
+    <div class="header-actions">
+      <a routerLink="/admin/users" class="quick-btn">👥 Users</a>
+      <a routerLink="/admin/products" class="quick-btn">🖥️ Products</a>
+      <a routerLink="/admin/orders" class="quick-btn">📦 Orders</a>
+    </div>
+  </div>
+
+  <div class="alert error" *ngIf="errorMsg">⚠️ {{ errorMsg }}</div>
+
+  <div class="loading-row" *ngIf="isLoading">
+    <span class="spinner"></span> Loading dashboard...
+  </div>
+
+  <ng-container *ngIf="!isLoading">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">👥</div>
+        <div class="stat-val">{{ stats.users }}</div>
+        <div class="stat-lbl">Total Users</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-icon">🖥️</div>
+        <div class="stat-val">{{ stats.products }}</div>
+        <div class="stat-lbl">Products</div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-icon">📦</div>
+        <div class="stat-val">{{ stats.orders }}</div>
+        <div class="stat-lbl">Orders</div>
+      </div>
+      <div class="stat-card gold">
+        <div class="stat-icon">💰</div>
+        <div class="stat-val">{{ stats.revenue | number }} DZD</div>
+        <div class="stat-lbl">Total Revenue</div>
+      </div>
+    </div>
+
+    <div class="mini-stats">
+      <div class="mini-stat">Admins <strong>{{ stats.admins }}</strong></div>
+      <div class="mini-stat blue">Suppliers <strong>{{ stats.suppliers }}</strong></div>
+      <div class="mini-stat green">Customers <strong>{{ stats.customers }}</strong></div>
+      <div class="mini-stat">Pending <strong>{{ stats.pending }}</strong></div>
+      <div class="mini-stat blue">Processing <strong>{{ stats.processing }}</strong></div>
+      <div class="mini-stat green">Delivered <strong>{{ stats.delivered }}</strong></div>
+      <div class="mini-stat gold">Low Stock <strong>{{ stats.lowStock }}</strong></div>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="dashboard-col dashboard-col-wide">
+        <div class="section section-no-top">
+          <div class="section-head">
+            <h2 class="section-title">Recent Orders</h2>
+            <a routerLink="/admin/orders" class="see-all">See all →</a>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>User</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let o of recentOrders">
+                  <td><strong>#{{ o.id }}</strong></td>
+                  <td class="muted">{{ o.userId }}</td>
+                  <td class="muted">{{ formatDate(o.orderDate) }}</td>
+                  <td class="price">{{ o.totalAmount | number }} DZD</td>
+                  <td><span class="status-tag" [ngClass]="getStatusClass(o.status)">{{ o.status }}</span></td>
+                </tr>
+                <tr *ngIf="recentOrders.length === 0">
+                  <td colspan="5" class="empty-row">No orders found yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="dashboard-col">
+        <div class="panel-card">
+          <div class="section-head compact">
+            <h2 class="section-title">Low Stock Alerts</h2>
+            <a routerLink="/admin/products" class="see-all">Manage →</a>
+          </div>
+
+          <div class="list-stack" *ngIf="lowStockProducts.length > 0; else noLowStock">
+            <div class="info-row" *ngFor="let p of lowStockProducts">
+              <div>
+                <div class="prod-name">{{ p.name }}</div>
+                <div class="muted small">{{ p.category || 'Uncategorized' }}</div>
+              </div>
+              <div class="stock-pill" [class.danger]="(p.stockQuantity ?? 0) <= 2">
+                {{ p.stockQuantity }} left
+              </div>
+            </div>
+          </div>
+
+          <ng-template #noLowStock>
+            <div class="empty-box">No low-stock products right now.</div>
+          </ng-template>
+        </div>
+
+        <div class="panel-card quick-links-card">
+          <div class="section-head compact">
+            <h2 class="section-title">Quick Access</h2>
+          </div>
+          <div class="quick-links-grid">
+            <a routerLink="/admin/users" class="quick-link-card">
+              <span>👥</span>
+              <div>
+                <strong>Manage Users</strong>
+                <small>{{ stats.users }} accounts</small>
+              </div>
+            </a>
+            <a routerLink="/admin/products" class="quick-link-card">
+              <span>🖥️</span>
+              <div>
+                <strong>Manage Products</strong>
+                <small>{{ stats.products }} products</small>
+              </div>
+            </a>
+            <a routerLink="/admin/orders" class="quick-link-card">
+              <span>📦</span>
+              <div>
+                <strong>Track Orders</strong>
+                <small>{{ stats.orders }} orders</small>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+
+</div>
