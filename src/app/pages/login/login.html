@@ -5,22 +5,17 @@
   <div class="auth-left">
     <div class="brand-section">
       <div class="brand-logo">
-        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="4" y="10" width="36" height="24" rx="3" stroke="white" stroke-width="2"/>
-          <path d="M14 34v4M30 34v4M10 38h24" stroke="white" stroke-width="2" stroke-linecap="round"/>
-          <rect x="8" y="14" width="28" height="16" rx="1" fill="rgba(255,255,255,0.1)"/>
-          <path d="M12 22h8M24 18l4 4-4 4" stroke="#00aaff" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
+        <img src="/images/11.png" alt="Wharab PC Logo" />
       </div>
 
       <h1 class="brand-name">Wahran<span>PC</span></h1>
-      <p class="brand-tagline">Store — Oran, Algeria</p>
+      <p class="brand-tagline">PC Store — Oran, Algeria</p>
 
       <div class="tech-icons">
-        <div class="tech-icon">🖥️</div>
-        <div class="tech-icon">💾</div>
-        <div class="tech-icon">⚡</div>
-        <div class="tech-icon">🔧</div>
+        <div class="tech-icon"><img src="/images/1.png" alt="logo 1"></div>
+        <div class="tech-icon"><img src="/images/2.png" alt="logo 2"></div>
+        <div class="tech-icon"><img src="/images/3.png" alt="logo 3"></div>
+        <div class="tech-icon"><img src="/images/4.png" alt="logo 4"></div>
       </div>
 
       <div class="left-features">
@@ -49,8 +44,8 @@
     <div class="auth-card">
 
       <div class="form-header">
-        <h2 class="form-title">Welcome <span>back</span></h2>
-        <p class="form-subtitle">Sign in to your Wahran PC Store account</p>
+        <h2 class="form-title">WELCOM <span>TO OUR STORE</span></h2>
+        <p class="form-subtitle">Sign in to your Wharan PC Store account</p>
       </div>
 
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
@@ -111,10 +106,17 @@
         <div class="forgot-row">
           <a routerLink="/forgot-password" class="link-forgot">Forgot password?</a>
         </div>
+        <!-- Server error message -->
+<div class="error-banner" *ngIf="error">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12" y2="16"/>
+  </svg>
+  <span>{{ error }}</span>
+</div>
 
         <button type="submit" class="btn-submit" [disabled]="isLoading">
           <div *ngIf="isLoading" class="spinner"></div>
-          <span *ngIf="!isLoading">⚡ Sign In</span>
+          <span *ngIf="!isLoading"> Sign In</span>
           <span *ngIf="isLoading">Signing in...</span>
         </button>
 

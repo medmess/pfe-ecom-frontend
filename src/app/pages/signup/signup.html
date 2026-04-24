@@ -1,27 +1,22 @@
-<!-- signup.html — Wahran PC Store (no SMS) -->
+<!-- signup.html — Wahran PC Store -->
 <div class="auth-wrapper">
 
   <!-- LEFT PANEL -->
   <div class="auth-left">
     <div class="brand-section">
       <div class="brand-logo">
-        <svg viewBox="0 0 44 44" fill="none">
-          <rect x="4" y="10" width="36" height="24" rx="3" stroke="white" stroke-width="2"/>
-          <path d="M14 34v4M30 34v4M10 38h24" stroke="white" stroke-width="2" stroke-linecap="round"/>
-          <rect x="8" y="14" width="28" height="16" rx="1" fill="rgba(255,255,255,0.1)"/>
-          <path d="M12 22h8M24 18l4 4-4 4" stroke="#00aaff" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
+        <img src="/images/11.png" alt="Wahran PC Store Logo"/>
       </div>
       <h1 class="brand-name">Wahran<span>PC</span></h1>
       <p class="brand-tagline">Store — Oran, Algeria</p>
       <div class="tech-icons">
-        <div class="tech-icon">🖥️</div>
-        <div class="tech-icon">💾</div>
-        <div class="tech-icon">⚡</div>
-        <div class="tech-icon">🔧</div>
+        <div class="tech-icon"><img src="/images/1.png" alt="logo 1"/></div>
+        <div class="tech-icon"><img src="/images/2.png" alt="logo 2"/></div>
+        <div class="tech-icon"><img src="/images/3.png" alt="logo 3"/></div>
+        <div class="tech-icon"><img src="/images/4.png" alt="logo 4"/></div>
       </div>
       <div class="left-features">
-        <div class="feature-item"><div class="feature-dot"></div><span>Customer or Supplier account</span></div>
+        <div class="feature-item"><div class="feature-dot"></div><span>Customer or Seller account</span></div>
         <div class="feature-item"><div class="feature-dot"></div><span>Supplier store listing</span></div>
         <div class="feature-item"><div class="feature-dot"></div><span>Exclusive member discounts</span></div>
         <div class="feature-item"><div class="feature-dot"></div><span>Fast delivery across Algeria</span></div>
@@ -58,14 +53,12 @@
         <!-- TYPE TOGGLE -->
         <div class="type-toggle">
           <button type="button" class="type-btn" [class.active]="accountType === 'customer'" (click)="setType('customer')">
-            <span class="type-icon">🛒</span>
-            <span class="type-label">Customer</span>
-            <span class="type-desc">Buy products</span>
+            <img src="/images/21.png" class="type-img" alt="Customer"/>
+        
           </button>
           <button type="button" class="type-btn" [class.active]="accountType === 'supplier'" (click)="setType('supplier')">
-            <span class="type-icon">🏪</span>
-            <span class="type-label">Supplier</span>
-            <span class="type-desc">Sell products</span>
+            <img src="/images/22.png" class="type-img" alt="Customer"/>
+            
           </button>
         </div>
 
@@ -134,16 +127,18 @@
             <label class="checkbox-label">
               <input type="checkbox" formControlName="terms"/>
               <span class="checkmark"></span>
-              <span>I agree to the <a href="#" class="terms-link">Terms & Conditions</a> and <a href="#" class="terms-link">Privacy Policy</a></span>
+              <span>I agree to the <a href="#" class="terms-link">Terms & Conditions</a></span>
             </label>
             <div class="error-msg" *ngIf="cf['terms'].touched && cf['terms'].errors">
               <span>You must accept the terms</span>
             </div>
           </div>
 
+          <div class="error-msg center-error" *ngIf="error">{{ error }}</div>
+
           <button type="submit" class="btn-submit" [disabled]="isLoading">
             <div *ngIf="isLoading" class="spinner"></div>
-            <span *ngIf="!isLoading">🚀 Create Account</span>
+            <span *ngIf="!isLoading"> Create Account</span>
             <span *ngIf="isLoading">Creating...</span>
           </button>
         </form>
@@ -261,9 +256,11 @@
             </div>
           </div>
 
+          <div class="error-msg center-error" *ngIf="error">{{ error }}</div>
+
           <button type="submit" class="btn-submit btn-supplier" [disabled]="isLoading">
             <div *ngIf="isLoading" class="spinner"></div>
-            <span *ngIf="!isLoading">🏪 Register Store</span>
+            <span *ngIf="!isLoading"> Register Store</span>
             <span *ngIf="isLoading">Registering...</span>
           </button>
         </form>

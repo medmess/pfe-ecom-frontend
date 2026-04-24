@@ -84,9 +84,9 @@ export class SignupComponent {
       return;
     }
 
-    this.isLoading  = true;
-    this.error      = '';
-    this.isSuccess  = false;
+    this.isLoading = true;
+    this.error     = '';
+    this.isSuccess = false;
 
     const payload = {
       fullName:    form.value.fullName,
@@ -101,9 +101,22 @@ export class SignupComponent {
 
     this.auth.register(payload).subscribe({
       next: () => {
-        this.isLoading = false;
-        this.isSuccess = true;
-        setTimeout(() => this.router.navigate(['/login']), 1500);
+        // بعد نجاح التسجيل، سجل دخول مباشرة بدون العودة لصفحة Login
+        this.auth.login(form.value.email, form.value.password).subscribe({
+          next: () => {
+            this.isLoading = false;
+            if (this.accountType === 'customer') {
+              this.router.navigate(['/dashboard']);
+            } else {
+              this.router.navigate(['/supplier']);
+            }
+          },
+          error: (err) => {
+            // التسجيل نجح لكن الـ login فشل → وجّه لصفحة الدخول
+            this.isLoading = false;
+            this.router.navigate(['/login']);
+          }
+        });
       },
       error: (err) => {
         this.isLoading = false;
@@ -114,13 +127,21 @@ export class SignupComponent {
   }
 
   private extractError(err: any, fallback: string): string {
+    // رسائل نصية مباشرة من الـ backend
     if (typeof err?.error === 'string' && err.error.trim()) return err.error;
-    if (err?.error?.message)  return err.error.message;
-    if (err?.error?.title)    return err.error.title;
-    if (err?.message)         return err.message;
-    if (err?.status === 409)  return 'Cet email est déjà utilisé.';
-    if (err?.status === 400)  return 'Données invalides. Vérifiez les champs.';
-    if (err?.status === 0)    return 'Impossible de contacter le serveur.';
-    return fallback;
+    if (err?.error?.message) return err.error.message;
+    if (err?.error?.title)   return err.error.title;
+    if (err?.message)        return err.message;
+
+    // أخطاء HTTP بالكود
+    switch (err?.status) {
+      case 401: return 'Email ou mot de passe incorrect.';
+      case 403: return 'Accès refusé.';
+      case 404: return 'Email introuvable.';
+      case 409: return 'Cet email est déjà utilisé.';
+      case 400: return 'Données invalides. Vérifiez les champs.';
+      case 0:   return 'Impossible de contacter le serveur.';
+      default:  return fallback;
+    }
   }
 }
