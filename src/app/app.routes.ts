@@ -7,7 +7,6 @@ import { AdminProductsComponent } from './pages/admin/products/admin-products/ad
 import { AdminOrdersComponent } from './pages/admin/orders/admin-orders/admin-orders';
 import { DashboardComponent } from './pages/dashboard/dashboard';
 import { CustomerOrdersComponent } from './pages/customer-orders/customer-orders';
-import { FournisseurDashboardComponent } from './pages/fournisseur-dashboard/fournisseur-dashboard';
 import { SupplierDashboardComponent } from './pages/supplier-dashboard/supplier-dashboard';
 import { ProductsComponent } from './pages/dashboard/products/products';
 import { adminGuard, supplierGuard, customerGuard } from './guards/auth.guard';
@@ -40,11 +39,7 @@ export const routes: Routes = [
     component: SupplierDashboardComponent,
     canActivate: [supplierGuard]
   },
-  {
-    path: 'fournisseur-dashboard',
-    component: FournisseurDashboardComponent,
-    canActivate: [supplierGuard]
-  },
+ 
 
   // Admin
   {
