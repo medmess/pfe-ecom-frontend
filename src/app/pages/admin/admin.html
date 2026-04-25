@@ -1,5 +1,4 @@
 <app-navbar></app-navbar>
-<<<<<<< HEAD
 
 <div class="page-wrapper">
   <div class="page-header">
@@ -9,15 +8,6 @@
       <p class="page-sub">System overview — Wahran PC Store</p>
     </div>
 
-=======
-<div class="page-wrapper">
-
-  <div class="page-header">
-    <div>
-      <h1 class="page-title">👑 Admin <span>Dashboard</span></h1>
-      <p class="page-sub">System overview — Wahran PC Store</p>
-    </div>
->>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
     <div class="header-actions">
       <a routerLink="/admin/users" class="quick-btn">👥 Users</a>
       <a routerLink="/admin/products" class="quick-btn">🖥️ Products</a>
@@ -28,7 +18,6 @@
   <div class="alert error" *ngIf="errorMsg">⚠️ {{ errorMsg }}</div>
 
   <div class="loading-row" *ngIf="isLoading">
-<<<<<<< HEAD
     <span class="spinner"></span>
     Loading dashboard...
   </div>
@@ -44,25 +33,10 @@
           <div class="stat-val">{{ stats.users }}</div>
           <div class="stat-lbl">Total Users</div>
         </div>
-=======
-    <span class="spinner"></span> Loading dashboard...
-  </div>
-
-  <ng-container *ngIf="!isLoading">
-    <div class="stats-grid">
-
-      <div class="stat-card">
-        <div class="stat-icon">
-          <img src="/images/55.png" class="state-icon">
-        </div>
-        <div class="stat-val">{{ stats.users }}</div>
-        <div class="stat-lbl">Total Users</div>
->>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
       </div>
 
       <div class="stat-card blue">
         <div class="stat-icon">
-<<<<<<< HEAD
           <img src="/images/31.png" class="state-icon" alt="Products" />
         </div>
         <div class="stat-overlay"></div>
@@ -70,17 +44,10 @@
           <div class="stat-val">{{ stats.products }}</div>
           <div class="stat-lbl">Products</div>
         </div>
-=======
-          <img src="/images/31.png" class="state-icon">
-        </div>
-        <div class="stat-val">{{ stats.products }}</div>
-        <div class="stat-lbl">Products</div>
->>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
       </div>
 
       <div class="stat-card green">
         <div class="stat-icon">
-<<<<<<< HEAD
           <img src="/images/32.png" class="state-icon" alt="Orders" />
         </div>
         <div class="stat-overlay"></div>
@@ -88,17 +55,10 @@
           <div class="stat-val">{{ stats.orders }}</div>
           <div class="stat-lbl">Orders</div>
         </div>
-=======
-          <img src="/images/32.png" class="state-icon">
-        </div>
-        <div class="stat-val">{{ stats.orders }}</div>
-        <div class="stat-lbl">Orders</div>
->>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
       </div>
 
       <div class="stat-card gold">
         <div class="stat-icon">
-<<<<<<< HEAD
           <img src="/images/33.png" class="state-icon" alt="Revenue" />
         </div>
         <div class="stat-overlay"></div>
@@ -111,24 +71,11 @@
 
     <section class="mini-stats">
       <div class="mini-stat gold">Admins <strong>{{ stats.admins }}</strong></div>
-=======
-          <img src="/images/33.png" class="state-icon">
-        </div>
-        <div class="stat-val">{{ stats.revenue | number }} DZD</div>
-        <div class="stat-lbl">Revenue</div>
-      </div>
-
-    </div>
-
-    <div class="mini-stats">
-      <div class="mini-stat">Admins <strong>{{ stats.admins }}</strong></div>
->>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
       <div class="mini-stat blue">Suppliers <strong>{{ stats.suppliers }}</strong></div>
       <div class="mini-stat green">Customers <strong>{{ stats.customers }}</strong></div>
       <div class="mini-stat">Pending <strong>{{ stats.pending }}</strong></div>
       <div class="mini-stat blue">Processing <strong>{{ stats.processing }}</strong></div>
       <div class="mini-stat green">Delivered <strong>{{ stats.delivered }}</strong></div>
-<<<<<<< HEAD
       <div class="mini-stat danger">Cancelled <strong>{{ stats.cancelled }}</strong></div>
       <div class="mini-stat gold">Low Stock <strong>{{ stats.lowStock }}</strong></div>
     </section>
@@ -144,18 +91,6 @@
             <a routerLink="/admin/orders" class="see-all">See all →</a>
           </div>
 
-=======
-      <div class="mini-stat gold">Low Stock <strong>{{ stats.lowStock }}</strong></div>
-    </div>
-
-    <div class="dashboard-grid">
-      <div class="dashboard-col dashboard-col-wide">
-        <div class="section section-no-top">
-          <div class="section-head">
-            <h2 class="section-title">Recent Orders</h2>
-            <a routerLink="/admin/orders" class="see-all">See all →</a>
-          </div>
->>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
           <div class="table-wrap">
             <table class="data-table">
               <thead>
@@ -167,17 +102,12 @@
                   <th>Status</th>
                 </tr>
               </thead>
-<<<<<<< HEAD
-
-=======
->>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
               <tbody>
                 <tr *ngFor="let o of recentOrders">
                   <td><strong>#{{ o.id }}</strong></td>
                   <td class="muted">{{ o.userId }}</td>
                   <td class="muted">{{ formatDate(o.orderDate) }}</td>
                   <td class="price">{{ o.totalAmount | number }} DZD</td>
-<<<<<<< HEAD
                   <td>
                     <span class="status-tag" [ngClass]="getStatusClass(o.status)">
                       {{ o.status }}
@@ -185,10 +115,6 @@
                   </td>
                 </tr>
 
-=======
-                  <td><span class="status-tag" [ngClass]="getStatusClass(o.status)">{{ o.status }}</span></td>
-                </tr>
->>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
                 <tr *ngIf="recentOrders.length === 0">
                   <td colspan="5" class="empty-row">No orders found yet.</td>
                 </tr>
@@ -201,14 +127,10 @@
       <div class="dashboard-col">
         <div class="panel-card">
           <div class="section-head compact">
-<<<<<<< HEAD
             <div>
               <h2 class="section-title">Low Stock Alerts</h2>
               <p class="section-subtitle">Products that need attention</p>
             </div>
-=======
-            <h2 class="section-title">Low Stock Alerts</h2>
->>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
             <a routerLink="/admin/products" class="see-all">Manage →</a>
           </div>
 
@@ -218,10 +140,6 @@
                 <div class="prod-name">{{ p.name }}</div>
                 <div class="muted small">{{ p.category || 'Uncategorized' }}</div>
               </div>
-<<<<<<< HEAD
-
-=======
->>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
               <div class="stock-pill" [class.danger]="(p.stockQuantity ?? 0) <= 2">
                 {{ p.stockQuantity }} left
               </div>
@@ -235,17 +153,12 @@
 
         <div class="panel-card quick-links-card">
           <div class="section-head compact">
-<<<<<<< HEAD
             <div>
               <h2 class="section-title">Quick Access</h2>
               <p class="section-subtitle">Main administration modules</p>
             </div>
           </div>
 
-=======
-            <h2 class="section-title">Quick Access</h2>
-          </div>
->>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
           <div class="quick-links-grid">
             <a routerLink="/admin/users" class="quick-link-card">
               <span>👥</span>
@@ -254,10 +167,6 @@
                 <small>{{ stats.users }} accounts</small>
               </div>
             </a>
-<<<<<<< HEAD
-
-=======
->>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
             <a routerLink="/admin/products" class="quick-link-card">
               <span>🖥️</span>
               <div>
@@ -265,10 +174,6 @@
                 <small>{{ stats.products }} products</small>
               </div>
             </a>
-<<<<<<< HEAD
-
-=======
->>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
             <a routerLink="/admin/orders" class="quick-link-card">
               <span>📦</span>
               <div>
@@ -279,12 +184,6 @@
           </div>
         </div>
       </div>
-<<<<<<< HEAD
     </section>
   </ng-container>
-=======
-    </div>
-  </ng-container>
-
->>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
 </div>
