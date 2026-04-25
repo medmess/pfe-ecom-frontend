@@ -1,0 +1,106 @@
+<app-navbar></app-navbar>
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">📦 Orders <span>Management</span></h1>
+      <p class="page-sub">{{ orders.length }} total orders — Revenue: {{ totalRevenue | number }} DZD</p>
+    </div>
+  </div>
+
+  <div class="alert success" *ngIf="successMsg">✅ {{ successMsg }}</div>
+  <div class="alert error" *ngIf="errorMsg && !statusModalOpen">⚠️ {{ errorMsg }}</div>
+
+  <div class="loading-row" *ngIf="isLoading">
+    <span class="spinner"></span> Loading orders...
+  </div>
+
+  <ng-container *ngIf="!isLoading">
+    <div class="mini-stats">
+      <div class="mini-stat">All <strong>{{ orders.length }}</strong></div>
+      <div class="mini-stat gold">Pending <strong>{{ pendingCount }}</strong></div>
+      <div class="mini-stat blue">Processing <strong>{{ processingCount }}</strong></div>
+      <div class="mini-stat green">Delivered <strong>{{ deliveredCount }}</strong></div>
+      <div class="mini-stat">Cancelled <strong>{{ cancelledCount }}</strong></div>
+    </div>
+
+    <div class="filters filters-wrap">
+      <input [(ngModel)]="search" (input)="filter()" placeholder="🔍 Search by order id, user id, or status..." class="search-input"/>
+      <select [(ngModel)]="statusFilter" (change)="filter()" class="select-sm">
+        <option value="all">All Status</option>
+        <option value="pending">Pending</option>
+        <option value="processing">Processing</option>
+        <option value="delivered">Delivered</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>User</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Items</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let o of filtered">
+            <tr (click)="toggle(o.id)" class="clickable">
+              <td><strong>#{{ o.id }}</strong></td>
+              <td class="muted">{{ o.userId }}</td>
+              <td class="muted">{{ formatDate(o.orderDate) }}</td>
+              <td class="price">{{ o.totalAmount | number }} DZD</td>
+              <td><span class="status-tag" [ngClass]="getStatusClass(o.status)">{{ o.status }}</span></td>
+              <td class="muted">{{ o.items.length }} items {{ expandedId === o.id ? '▲' : '▼' }}</td>
+              <td>
+                <button class="btn-edit" (click)="openStatusModal(o, $event)">Update</button>
+              </td>
+            </tr>
+            <tr *ngIf="expandedId === o.id" class="items-row">
+              <td colspan="7">
+                <div class="items-list">
+                  <div class="item-row" *ngFor="let item of o.items">
+                    <span class="item-name">{{ item.productName }}</span>
+                    <span class="item-qty">x{{ item.quantity }}</span>
+                    <span class="muted">{{ item.unitPrice | number }} DZD each</span>
+                    <span class="item-sub">= {{ item.quantity * item.unitPrice | number }} DZD</span>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </ng-container>
+          <tr *ngIf="filtered.length === 0">
+            <td colspan="7" class="empty-row">No orders found for the current filters.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ng-container>
+
+  <div class="overlay" *ngIf="statusModalOpen && statusTarget" (click)="statusModalOpen=false; statusTarget=null; errorMsg=''">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h3>🔄 Update Order Status</h3>
+      <p>Order <strong>#{{ statusTarget.id }}</strong> — current status: <strong>{{ statusTarget.status }}</strong></p>
+      <div class="alert error" *ngIf="errorMsg">⚠️ {{ errorMsg }}</div>
+      <div class="mfield">
+        <label>Status</label>
+        <select [(ngModel)]="selectedStatus" class="select-sm">
+          <option value="pending">Pending</option>
+          <option value="processing">Processing</option>
+          <option value="delivered">Delivered</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </div>
+      <div class="modal-btns">
+        <button class="btn-cancel" (click)="statusModalOpen=false; statusTarget=null; errorMsg=''">Cancel</button>
+        <button class="btn-primary" [disabled]="isSaving" (click)="updateStatus()">{{ isSaving ? 'Saving...' : 'Save Status' }}</button>
+      </div>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,45 @@
+<!-- navbar.html -->
+<nav class="navbar" *ngIf="auth.isLoggedIn">
+  <div class="nav-left">
+    <a [routerLink]="getHomeRoute()" class="nav-logo">
+      <svg viewBox="0 0 44 44" fill="none" width="26" height="26">
+        <rect x="4" y="10" width="36" height="24" rx="3" stroke="white" stroke-width="2"/>
+        <path d="M14 34v4M30 34v4M10 38h24" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        <path d="M12 22h8M24 18l4 4-4 4" stroke="#00aaff" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <span class="brand">Wahran<span>PC</span></span>
+    </a>
+    <span class="role-badge" [ngClass]="roleBadge.css">{{ roleBadge.label }}</span>
+  </div>
+
+  <div class="nav-links">
+    <!-- Admin -->
+    <ng-container *ngIf="auth.isAdmin">
+      <a routerLink="/admin" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Dashboard</a>
+      <a routerLink="/admin/users"    routerLinkActive="active">Users</a>
+      <a routerLink="/admin/products" routerLinkActive="active">Products</a>
+      <a routerLink="/admin/orders"   routerLinkActive="active">Orders</a>
+    </ng-container>
+
+    <!-- Supplier -->
+    <ng-container *ngIf="auth.isSupplier">
+      <a routerLink="/supplier" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Dashboard</a>
+    </ng-container>
+
+    <!-- Customer -->
+    <ng-container *ngIf="auth.isCustomer">
+      <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">Browse</a>
+    </ng-container>
+  </div>
+
+  <div class="nav-right">
+    <div class="user-pill">
+      <div class="avatar" [ngClass]="roleBadge.css">{{ auth.user?.fullName?.charAt(0) }}</div>
+      <div class="user-details">
+        <span class="uname">{{ auth.user?.fullName }}</span>
+        <span class="uemail">{{ auth.user?.email }}</span>
+      </div>
+    </div>
+    <button class="btn-logout" (click)="auth.logout()">⏏ Logout</button>
+  </div>
+</nav>

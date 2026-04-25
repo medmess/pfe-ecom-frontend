@@ -1,0 +1,118 @@
+<!-- email-confirm.html — Wahran PC Store -->
+<div class="auth-wrapper">
+
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <div class="brand-section">
+      <div class="brand-logo">
+        <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="10" width="36" height="24" rx="3" stroke="white" stroke-width="2"/>
+          <path d="M14 34v4M30 34v4M10 38h24" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          <rect x="8" y="14" width="28" height="16" rx="1" fill="rgba(255,255,255,0.1)"/>
+          <path d="M12 22h8M24 18l4 4-4 4" stroke="#00aaff" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1 class="brand-name">Wahran<span>PC</span></h1>
+      <p class="brand-tagline">Store — Oran, Algeria</p>
+      <div class="tech-icons">
+        <div class="tech-icon">🖥️</div>
+        <div class="tech-icon">💾</div>
+        <div class="tech-icon">⚡</div>
+        <div class="tech-icon">🔧</div>
+      </div>
+      <div class="left-features">
+        <div class="feature-item"><div class="feature-dot"></div><span>Secure email verification</span></div>
+        <div class="feature-item"><div class="feature-dot"></div><span>Code expires in 10 minutes</span></div>
+        <div class="feature-item"><div class="feature-dot"></div><span>Check your spam folder too</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-right">
+    <div class="auth-card">
+
+      <!-- Step: enter code -->
+      <div *ngIf="!verified">
+        <div class="form-header">
+          <h2 class="form-title">Verify your <span>Email</span></h2>
+          <p class="form-subtitle">
+            We sent a 6-digit code to<br>
+            <strong class="email-highlight">{{ email }}</strong>
+          </p>
+        </div>
+
+        <!-- Email animation -->
+        <div class="email-anim">
+          <div class="email-icon-wrapper">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0088ff" stroke-width="1.5">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            <div class="email-pulse"></div>
+          </div>
+        </div>
+
+        <!-- OTP inputs -->
+        <div class="otp-label">Enter the 6-digit code</div>
+        <div class="otp-wrapper">
+          <input
+            *ngFor="let i of [0,1,2,3,4,5]"
+            type="text"
+            inputmode="numeric"
+            maxlength="1"
+            class="otp-input"
+            [(ngModel)]="otpDigits[i]"
+            (input)="onOtpInput($event, i)"
+            (keydown)="onOtpKeydown($event, i)"
+            (paste)="onOtpPaste($event)"
+            [id]="'otp-' + i"
+          />
+        </div>
+
+        <div class="error-msg" *ngIf="otpError" style="justify-content:center; margin-bottom:12px;">
+          {{ otpError }}
+        </div>
+
+        <!-- Resend -->
+        <div class="resend-row">
+          <span class="resend-text">Didn't receive it?</span>
+          <span class="resend-timer" *ngIf="resendCountdown > 0">Resend in {{ resendCountdown }}s</span>
+          <button type="button" class="resend-btn" *ngIf="resendCountdown === 0" (click)="resendCode()">
+            Resend code
+          </button>
+        </div>
+
+        <button type="button" class="btn-submit" (click)="verifyCode()" [disabled]="isLoading || otpDigits.join('').length < 6">
+          <div *ngIf="isLoading" class="spinner"></div>
+          <span *ngIf="!isLoading">✓ Confirm Email</span>
+          <span *ngIf="isLoading">Verifying...</span>
+        </button>
+
+        <div class="divider"><span>wrong email?</span></div>
+        <p class="auth-switch">
+          <a routerLink="/signup">← Back to Sign Up</a>
+        </p>
+      </div>
+
+      <!-- Step: success -->
+      <div *ngIf="verified" class="success-state">
+        <div class="success-check">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#2ed573" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"/>
+          </svg>
+        </div>
+        <h3 class="success-title">Email Confirmed!</h3>
+        <p class="success-msg">
+          Your account is ready. Redirecting you to
+          <strong *ngIf="accountType === 'customer'">your dashboard</strong>
+          <strong *ngIf="accountType === 'fournisseur'">your supplier dashboard</strong>...
+        </p>
+        <div class="redirect-bar">
+          <div class="redirect-progress" [style.width.%]="redirectProgress"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

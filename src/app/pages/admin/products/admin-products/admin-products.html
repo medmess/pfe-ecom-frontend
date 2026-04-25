@@ -1,0 +1,189 @@
+<app-navbar></app-navbar>
+<div class="page-wrapper">
+
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">🖥️ Products <span>Management</span></h1>
+      <p class="page-sub">{{ products.length }} products in the system</p>
+    </div>
+    <button class="btn-primary" (click)="openCreate()">➕ Add Product</button>
+  </div>
+
+  <div class="alert success" *ngIf="successMsg">✅ {{ successMsg }}</div>
+  <div class="alert error" *ngIf="errorMsg && !createModal && !editTarget && !deleteTarget">⚠️ {{ errorMsg }}</div>
+
+  <div class="loading-row" *ngIf="isLoading">
+    <span class="spinner"></span> Loading products...
+  </div>
+
+  <ng-container *ngIf="!isLoading">
+    <div class="mini-stats">
+      <div class="mini-stat">All <strong>{{ products.length }}</strong></div>
+      <div class="mini-stat gold">Low Stock <strong>{{ lowStockCount }}</strong></div>
+      <div class="mini-stat">Out of Stock <strong>{{ outOfStockCount }}</strong></div>
+    </div>
+
+    <div class="filters filters-wrap">
+      <input [(ngModel)]="search" (input)="filter()" placeholder="🔍 Search products..." class="search-input"/>
+      <select [(ngModel)]="catFilter" (change)="filter()" class="select-sm">
+        <option value="all">All Categories</option>
+        <option *ngFor="let c of uniqueCategories" [value]="c">{{ c }}</option>
+      </select>
+      <select [(ngModel)]="stockFilter" (change)="filter()" class="select-sm">
+        <option value="all">All Stock</option>
+        <option value="ok">In Stock</option>
+        <option value="low">Low Stock</option>
+        <option value="out">Out of Stock</option>
+      </select>
+      <select [(ngModel)]="sortBy" (change)="filter()" class="select-sm">
+        <option value="newest">Newest</option>
+        <option value="name">Name</option>
+        <option value="price-asc">Price ↑</option>
+        <option value="price-desc">Price ↓</option>
+        <option value="stock-asc">Stock ↑</option>
+        <option value="stock-desc">Stock ↓</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Brand</th>
+            <th>Category</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let p of filtered">
+            <td>
+              <div class="prod-cell">
+                <img [src]="p.imageUrl || 'https://placehold.co/88x88/111827/FFFFFF?text=PC'" [alt]="p.name" class="prod-thumb" (error)="handleImageError($event)"/>
+                <div>
+                  <div class="prod-name">{{ p.name }}</div>
+                  <div class="muted small">{{ (p.description || 'No description') | slice:0:55 }}{{ (p.description || '').length > 55 ? '...' : '' }}</div>
+                </div>
+              </div>
+            </td>
+            <td class="muted">{{ p.brand || '—' }}</td>
+            <td><span class="cat-tag">{{ p.category || '—' }}</span></td>
+            <td class="price">{{ p.price | number }} DZD</td>
+            <td>
+              <span class="stock-pill" [class.danger]="(p.stockQuantity ?? 0) <= 2" [class.warning]="(p.stockQuantity ?? 0) > 2 && (p.stockQuantity ?? 0) <= 5">
+                {{ p.stockQuantity <= 0 ? 'Out' : p.stockQuantity }}
+              </span>
+            </td>
+            <td class="actions-cell">
+              <button class="btn-edit" (click)="editProduct(p)">✏️ Edit</button>
+              <button class="btn-del" (click)="confirmDelete(p)">🗑️</button>
+            </td>
+          </tr>
+          <tr *ngIf="filtered.length === 0">
+            <td colspan="6" class="empty-row">No products found for the current filters.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ng-container>
+
+  <div class="overlay" *ngIf="createModal" (click)="createModal=false; errorMsg=''">
+    <div class="modal modal-lg" (click)="$event.stopPropagation()">
+      <h3>➕ Add Product</h3>
+      <div class="alert error" *ngIf="errorMsg">⚠️ {{ errorMsg }}</div>
+      <div class="edit-grid">
+        <div class="mfield">
+          <label>Name</label>
+          <input [(ngModel)]="newProduct.name"/>
+        </div>
+        <div class="mfield">
+          <label>Brand</label>
+          <input [(ngModel)]="newProduct.brand"/>
+        </div>
+        <div class="mfield">
+          <label>Category</label>
+          <select [(ngModel)]="newProduct.category" class="select-sm">
+            <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+          </select>
+        </div>
+        <div class="mfield">
+          <label>Price (DZD)</label>
+          <input type="number" [(ngModel)]="newProduct.price"/>
+        </div>
+        <div class="mfield">
+          <label>Stock Quantity</label>
+          <input type="number" [(ngModel)]="newProduct.stockQuantity"/>
+        </div>
+        <div class="mfield">
+          <label>Image URL</label>
+          <input [(ngModel)]="newProduct.imageUrl"/>
+        </div>
+        <div class="mfield full">
+          <label>Description</label>
+          <textarea [(ngModel)]="newProduct.description" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="modal-btns">
+        <button class="btn-cancel" (click)="createModal=false; errorMsg=''">Cancel</button>
+        <button class="btn-primary" [disabled]="isSaving" (click)="createProduct()">{{ isSaving ? 'Saving...' : 'Create Product' }}</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" *ngIf="editTarget" (click)="editTarget=null; errorMsg=''">
+    <div class="modal modal-lg" (click)="$event.stopPropagation()">
+      <h3>✏️ Edit Product</h3>
+      <div class="alert error" *ngIf="errorMsg">⚠️ {{ errorMsg }}</div>
+      <div class="edit-grid">
+        <div class="mfield">
+          <label>Name</label>
+          <input [(ngModel)]="editTarget!.name"/>
+        </div>
+        <div class="mfield">
+          <label>Brand</label>
+          <input [(ngModel)]="editTarget!.brand"/>
+        </div>
+        <div class="mfield">
+          <label>Category</label>
+          <select [(ngModel)]="editTarget!.category" class="select-sm">
+            <option *ngFor="let c of categories" [value]="c">{{ c }}</option>
+          </select>
+        </div>
+        <div class="mfield">
+          <label>Price (DZD)</label>
+          <input type="number" [(ngModel)]="editTarget!.price"/>
+        </div>
+        <div class="mfield">
+          <label>Stock Quantity</label>
+          <input type="number" [(ngModel)]="editTarget!.stockQuantity"/>
+        </div>
+        <div class="mfield">
+          <label>Image URL</label>
+          <input [(ngModel)]="editTarget!.imageUrl"/>
+        </div>
+        <div class="mfield full">
+          <label>Description</label>
+          <textarea [(ngModel)]="editTarget!.description" rows="3"></textarea>
+        </div>
+      </div>
+      <div class="modal-btns">
+        <button class="btn-cancel" (click)="editTarget=null; errorMsg=''">Cancel</button>
+        <button class="btn-primary" [disabled]="isSaving" (click)="saveEdit()">{{ isSaving ? 'Saving...' : 'Save' }}</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" *ngIf="deleteTarget" (click)="deleteTarget=null; errorMsg=''">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <h3>⚠️ Delete Product</h3>
+      <p>Delete <strong>{{ deleteTarget.name }}</strong>? This action cannot be undone.</p>
+      <div class="modal-btns">
+        <button class="btn-cancel" (click)="deleteTarget=null; errorMsg=''">Cancel</button>
+        <button class="btn-danger" [disabled]="isSaving" (click)="doDelete()">{{ isSaving ? 'Deleting...' : 'Delete' }}</button>
+      </div>
+    </div>
+  </div>
+
+</div>
