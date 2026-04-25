@@ -13,6 +13,11 @@
     </div>
 
     <nav class="dash-nav">
+<<<<<<< HEAD
+      <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">Home</a>
+      <a routerLink="/products" routerLinkActive="active" class="nav-link">Products</a>
+      <a routerLink="/orders" routerLinkActive="active" class="nav-link">Orders</a>
+=======
       <a
         routerLink="/dashboard"
         routerLinkActive="active"
@@ -37,32 +42,45 @@
       >
         Orders
       </a>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
     </nav>
 
     <div class="header-right">
       <button class="icon-btn cart-btn" type="button" (click)="toggleCart()">
+<<<<<<< HEAD
+        🛒
+=======
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="9" cy="21" r="1"/>
           <circle cx="20" cy="21" r="1"/>
           <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
         </svg>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
         <span class="cart-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
       </button>
 
       <button class="icon-btn notif-btn" type="button" (click)="toggleNotifications()">
+<<<<<<< HEAD
+        🔔
+=======
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
           <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
         </svg>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
         <span class="notif-dot" *ngIf="hasNotifications"></span>
       </button>
 
       <div class="user-menu-wrapper">
         <button class="avatar-btn" type="button" (click)="toggleUserMenu()">
           <div class="avatar-circle">{{ userInitials }}</div>
+<<<<<<< HEAD
+          <span class="avatar-name">{{ user.firstName }}</span>
+=======
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="6 9 12 15 18 9"/>
           </svg>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
         </button>
 
         <div class="user-dropdown" *ngIf="showUserMenu">
@@ -78,10 +96,16 @@
 
           <a routerLink="/orders" class="dropdown-item">📦 My Orders</a>
           <a routerLink="/products" class="dropdown-item">🛍️ Browse Products</a>
+<<<<<<< HEAD
+
+          <div class="dropdown-divider"></div>
+
+=======
           <button class="dropdown-item" type="button" disabled>👤 My Profile (soon)</button>
           <button class="dropdown-item" type="button" disabled>⚙️ Settings (soon)</button>
 
           <div class="dropdown-divider"></div>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
           <button class="dropdown-item logout-item" type="button" (click)="logout()">🚪 Sign Out</button>
         </div>
       </div>
@@ -89,10 +113,18 @@
   </header>
 
   <main class="dash-main">
+<<<<<<< HEAD
+    <section class="welcome-banner">
+      <div class="welcome-text">
+        <span class="small-label">Customer dashboard</span>
+        <h2>Welcome back, <span>{{ user.firstName }}</span> 👋</h2>
+        <p>Browse products, manage your cart, and follow your recent orders clearly.</p>
+=======
     <div class="welcome-banner">
       <div class="welcome-text">
         <h2>Welcome back, <span>{{ user.firstName }}</span> 👋</h2>
         <p>Explore products, follow your recent orders, and continue shopping smoothly.</p>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
       </div>
 
       <div class="welcome-stats">
@@ -100,17 +132,33 @@
           <span class="wstat-num">{{ stats.totalOrders }}</span>
           <span class="wstat-lbl">Orders</span>
         </div>
+<<<<<<< HEAD
+=======
         <div class="wstat-divider"></div>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
         <div class="wstat">
           <span class="wstat-num">{{ stats.inTransit }}</span>
           <span class="wstat-lbl">In Progress</span>
         </div>
+<<<<<<< HEAD
+=======
         <div class="wstat-divider"></div>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
         <div class="wstat">
           <span class="wstat-num">{{ featuredProducts.length }}</span>
           <span class="wstat-lbl">Featured</span>
         </div>
       </div>
+<<<<<<< HEAD
+    </section>
+
+    <section class="promos-section">
+      <div class="promo-main">
+        <div class="promo-tag">Recommended</div>
+        <h3>Find computer parts from trusted stores</h3>
+        <p>Explore CPUs, GPUs, RAM, storage, monitors, and accessories with clear availability.</p>
+        <a routerLink="/products" class="promo-cta">Shop now →</a>
+=======
     </div>
 
     <section class="promos-section">
@@ -120,6 +168,7 @@
         <p>Browse GPUs, CPUs, RAM, storage, and accessories with better visibility and cleaner shopping.</p>
         <a routerLink="/products" class="promo-cta">Shop now →</a>
         <div class="promo-glow"></div>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
       </div>
 
       <div class="promo-side">
@@ -131,7 +180,11 @@
       </div>
     </section>
 
+<<<<<<< HEAD
+    <section class="section">
+=======
     <section class="section" id="categories">
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
       <div class="section-header">
         <h3 class="section-title">Categories</h3>
         <a routerLink="/products" class="section-link">View products →</a>
@@ -146,7 +199,11 @@
       </div>
     </section>
 
+<<<<<<< HEAD
+    <section class="section">
+=======
     <section class="section" id="featured-products">
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
       <div class="section-header">
         <h3 class="section-title">Featured products</h3>
         <a routerLink="/products" class="section-link">See all →</a>
@@ -160,6 +217,11 @@
 
           <div class="product-info">
             <div class="product-top">
+<<<<<<< HEAD
+              <span class="product-badge" *ngIf="product.badge" [ngClass]="product.badgeClass">
+                {{ product.badge }}
+              </span>
+=======
               <span
                 class="product-badge"
                 *ngIf="product.badge"
@@ -168,6 +230,7 @@
                 {{ product.badge }}
               </span>
 
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
               <span class="product-brand">{{ product.brand }}</span>
             </div>
 
@@ -175,6 +238,10 @@
 
             <div class="store-line">
               <div class="store-mark">
+<<<<<<< HEAD
+                <img *ngIf="product.storeLogoUrl" [src]="product.storeLogoUrl" [alt]="product.storeName" class="store-logo" />
+                <span *ngIf="!product.storeLogoUrl" class="store-initial">{{ getStoreInitial(product) }}</span>
+=======
                 <img
                   *ngIf="product.storeLogoUrl"
                   [src]="product.storeLogoUrl"
@@ -184,6 +251,7 @@
                 <span *ngIf="!product.storeLogoUrl" class="store-initial">
                   {{ getStoreInitial(product) }}
                 </span>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
               </div>
               <span class="store-name">{{ product.storeName }}</span>
             </div>
@@ -198,6 +266,11 @@
 
             <div class="product-pricing">
               <span class="product-price">{{ product.price | number }} DA</span>
+<<<<<<< HEAD
+            </div>
+
+            <button class="add-to-cart-btn" type="button" (click)="addToCart(product)" [disabled]="product.stockQuantity <= 0">
+=======
               <span class="product-old-price" *ngIf="product.oldPrice">
                 {{ product.oldPrice | number }} DA
               </span>
@@ -209,6 +282,7 @@
               (click)="addToCart(product)"
               [disabled]="product.stockQuantity <= 0"
             >
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
               {{ product.stockQuantity <= 0 ? 'Unavailable' : 'Add to cart' }}
             </button>
           </div>
@@ -238,8 +312,13 @@
           <tbody>
             <tr *ngFor="let order of recentOrders">
               <td class="order-id">{{ order.id }}</td>
+<<<<<<< HEAD
+              <td>{{ order.items }}</td>
+              <td>{{ order.date }}</td>
+=======
               <td class="order-items">{{ order.items }}</td>
               <td class="order-date">{{ order.date }}</td>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
               <td class="order-total">{{ order.total | number }} DA</td>
               <td>
                 <span class="status-badge" [ngClass]="getStatusClass(order.status)">
@@ -252,9 +331,13 @@
             </tr>
 
             <tr *ngIf="recentOrders.length === 0">
+<<<<<<< HEAD
+              <td colspan="6" class="empty-row">No recent orders yet.</td>
+=======
               <td colspan="6" style="text-align:center; color:rgba(255,255,255,0.45); padding: 18px;">
                 No recent orders yet.
               </td>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
             </tr>
           </tbody>
         </table>
@@ -272,10 +355,15 @@
 
     <div class="cart-panel-body" *ngIf="cartItems.length > 0; else emptyCart">
       <div class="cart-item" *ngFor="let item of cartItems">
+<<<<<<< HEAD
+        <p class="cart-item-name">{{ item.name }}</p>
+        <p class="cart-item-price">{{ item.price | number }} DA</p>
+=======
         <div class="cart-item-info">
           <p class="cart-item-name">{{ item.name }}</p>
           <p class="cart-item-price">{{ item.price | number }} DA</p>
         </div>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
 
         <div class="cart-item-actions">
           <div class="qty-box">
@@ -310,12 +398,16 @@
 
       <div class="cart-footer-actions">
         <button type="button" class="cart-clear-btn" (click)="clearCart()">Clear</button>
+<<<<<<< HEAD
+        <button type="button" class="cart-checkout-btn" (click)="checkout()" [disabled]="cartItems.length === 0 || isCheckingOut">
+=======
         <button
           type="button"
           class="cart-checkout-btn"
           (click)="checkout()"
           [disabled]="cartItems.length === 0 || isCheckingOut"
         >
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
           {{ isCheckingOut ? 'Processing...' : 'Checkout' }}
         </button>
       </div>

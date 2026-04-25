@@ -1,8 +1,27 @@
+<<<<<<< HEAD
+=======
 <!-- supplier-dashboard.html -->
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
 <app-navbar></app-navbar>
 
 <div class="sup-wrapper">
   <div class="tabs">
+<<<<<<< HEAD
+    <button [class.active]="activeTab === 'overview'" (click)="activeTab = 'overview'">📊 Overview</button>
+    <button [class.active]="activeTab === 'products'" (click)="activeTab = 'products'">🖥️ Products</button>
+    <button [class.active]="activeTab === 'orders'" (click)="activeTab = 'orders'">📦 Orders</button>
+    <button [class.active]="activeTab === 'profile'" (click)="activeTab = 'profile'">🏪 Store Profile</button>
+  </div>
+
+  <div *ngIf="activeTab === 'overview'" class="tab-content">
+    <div class="overview-head panel-clear">
+      <div>
+        <div class="small-badge">Supplier dashboard</div>
+        <h2 class="tab-title">Store <span>Overview</span></h2>
+        <p class="overview-sub">Monitor your products, orders, revenue, and store activity clearly.</p>
+      </div>
+      <div class="overview-badge">{{ profile.storeName || 'My Store' }}</div>
+=======
     <button [class.active]="activeTab === 'overview'" (click)="activeTab = 'overview'">
        Overview
     </button>
@@ -28,10 +47,46 @@
       <div class="overview-badge">
         {{ profile.storeName || 'My Store' }}
       </div>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
     </div>
 
     <div class="stats-row">
       <div class="scard blue">
+<<<<<<< HEAD
+        <img src="/images/32.png" class="state-icon" />
+        <div class="card-shadow"></div>
+        <div class="stat-content">
+          <div class="sv">{{ products.length }}</div>
+          <div class="sl">Products</div>
+        </div>
+      </div>
+
+      <div class="scard green">
+        <img src="/images/31.png" class="state-icon" />
+        <div class="card-shadow"></div>
+        <div class="stat-content">
+          <div class="sv">{{ orders.length }}</div>
+          <div class="sl">Orders</div>
+        </div>
+      </div>
+
+      <div class="scard gold">
+        <img src="/images/33.png" class="state-icon" />
+        <div class="card-shadow"></div>
+        <div class="stat-content">
+          <div class="sv">{{ totalRevenue | number }} DZD</div>
+          <div class="sl">Revenue</div>
+        </div>
+      </div>
+
+      <div class="scard verified">
+        <img src="/images/34.png" class="state-icon" />
+        <div class="card-shadow"></div>
+        <div class="stat-content">
+          <div class="sv store-ready">{{ profile.storeName || 'Store Ready' }}</div>
+          <div class="sl">Store Identity</div>
+        </div>
+=======
         <div class="si"><img src="/images/32.png" class="state-icon"/></div>
         <div class="sv">{{ products.length }}</div>
     
@@ -53,12 +108,22 @@
         <div class="si"><img src="/images/34.png" class="state-icon"/></div>
         <div class="sv">{{ profile.storeName || 'Store Ready' }}</div>
         
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
       </div>
     </div>
 
     <div class="overview-grid">
       <div class="overview-panel">
+<<<<<<< HEAD
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">Recent Products</h3>
+            <p class="overview-sub">Latest products added to your store.</p>
+          </div>
+        </div>
+=======
         <div class="recent-title">Recent Products</div>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
 
         <div class="prod-grid" *ngIf="recentProducts.length > 0; else noRecentProducts">
           <div class="prod-card" *ngFor="let p of recentProducts">
@@ -77,22 +142,39 @@
       </div>
 
       <div class="overview-panel">
+<<<<<<< HEAD
+        <div class="section-head">
+          <div>
+            <h3 class="section-title">Recent Orders</h3>
+            <p class="overview-sub">Latest orders received from customers.</p>
+          </div>
+        </div>
+=======
         <div class="recent-title">Recent Orders</div>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
 
         <div class="mini-orders" *ngIf="recentOrders.length > 0; else noRecentOrders">
           <div class="mini-order-row" *ngFor="let o of recentOrders">
             <div>
               <div class="mini-order-id">#{{ o.id }}</div>
+<<<<<<< HEAD
+              <div class="mini-order-meta">{{ o.orderDate | date:'short' }} · {{ o.items.length }} item(s)</div>
+=======
               <div class="mini-order-meta">
                 {{ o.orderDate | date:'short' }} · {{ o.items.length }} item(s)
               </div>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
             </div>
 
             <div class="mini-order-right">
               <div class="mini-order-total">{{ o.totalAmount | number }} DZD</div>
+<<<<<<< HEAD
+              <span class="stag" [ngClass]="getStatusClass(o.status)">{{ o.status }}</span>
+=======
               <span class="stag" [ngClass]="getStatusClass(o.status)">
                 {{ o.status }}
               </span>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
             </div>
           </div>
         </div>
@@ -104,6 +186,12 @@
     </div>
   </div>
 
+<<<<<<< HEAD
+  <div *ngIf="activeTab === 'products'" class="tab-content">
+    <div class="split-layout">
+      <div class="form-panel panel-clear">
+        <h2 class="tab-title">{{ editTarget ? 'Edit Product' : 'Add Product' }}</h2>
+=======
   <!-- PRODUCTS -->
   <div *ngIf="activeTab === 'products'" class="tab-content">
     <div class="split-layout">
@@ -111,6 +199,7 @@
         <h2 class="tab-title">
           {{ editTarget ? '✏️ Edit Product' : '➕ Add Product' }}
         </h2>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
 
         <div class="alert success" *ngIf="successMsg">{{ successMsg }}</div>
         <div class="alert error" *ngIf="errorMsg">{{ errorMsg }}</div>
@@ -146,23 +235,35 @@
             <div class="fg" [class.err]="f['price'].invalid && f['price'].touched">
               <label>Price (DZD) *</label>
               <input type="number" formControlName="price" placeholder="85000" />
+<<<<<<< HEAD
+              <div class="em" *ngIf="f['price'].touched && f['price'].errors">Required / Must be &gt; 0</div>
+=======
               <div class="em" *ngIf="f['price'].touched && f['price'].errors">
                 <span *ngIf="f['price'].errors?.['required']">Required</span>
                 <span *ngIf="f['price'].errors?.['min']">Must be &gt; 0</span>
               </div>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
             </div>
 
             <div class="fg" [class.err]="f['stockQuantity'].invalid && f['stockQuantity'].touched">
               <label>Stock Qty *</label>
               <input type="number" formControlName="stockQuantity" placeholder="10" />
+<<<<<<< HEAD
+              <div class="em" *ngIf="f['stockQuantity'].touched && f['stockQuantity'].errors">Required</div>
+=======
               <div class="em" *ngIf="f['stockQuantity'].touched && f['stockQuantity'].errors">
                 Required
               </div>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
             </div>
           </div>
 
           <div class="fg" [class.err]="f['description'].invalid && f['description'].touched">
             <label>Description *</label>
+<<<<<<< HEAD
+            <textarea formControlName="description" rows="3" placeholder="Describe specs, condition, warranty..."></textarea>
+            <div class="em" *ngIf="f['description'].touched && f['description'].errors">Required / Min 10 chars</div>
+=======
             <textarea
               formControlName="description"
               rows="3"
@@ -173,16 +274,23 @@
               <span *ngIf="f['description'].errors?.['required']">Required</span>
               <span *ngIf="f['description'].errors?.['minlength']">Min 10 chars</span>
             </div>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
           </div>
 
           <div class="fg">
             <label>Image</label>
+<<<<<<< HEAD
+=======
 
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
             <div class="img-upload" (click)="imgIn.click()">
               <img *ngIf="imagePreview" [src]="imagePreview" class="img-prev" />
               <div *ngIf="!imagePreview" class="img-ph">📷 Click to upload</div>
             </div>
 
+<<<<<<< HEAD
+            <input #imgIn type="file" accept="image/*" style="display: none" (change)="onImageSelected($event)" />
+=======
             <input
               #imgIn
               type="file"
@@ -190,6 +298,7 @@
               style="display: none"
               (change)="onImageSelected($event)"
             />
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
 
             <div class="fg" style="margin-top: 8px;">
               <label>Or paste Image URL</label>
@@ -198,6 +307,12 @@
           </div>
 
           <button type="submit" class="btn-sub" [disabled]="isLoading">
+<<<<<<< HEAD
+            {{ isLoading ? 'Loading...' : (editTarget ? '💾 Update Product' : '🚀 Add Product') }}
+          </button>
+
+          <button *ngIf="editTarget" type="button" class="btn-sub btn-secondary" (click)="cancelEdit()">
+=======
             <span *ngIf="!isLoading">
               {{ editTarget ? '💾 Update Product' : '🚀 Add Product' }}
             </span>
@@ -211,11 +326,23 @@
             style="margin-top: 10px; background: #444;"
             (click)="cancelEdit()"
           >
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
             Cancel Edit
           </button>
         </form>
       </div>
 
+<<<<<<< HEAD
+      <div class="list-panel panel-clear">
+        <div class="section-head">
+          <div>
+            <h2 class="tab-title">My Products <span class="count">{{ products.length }}</span></h2>
+            <p class="overview-sub">Manage only your own store products.</p>
+          </div>
+        </div>
+
+        <div class="empty" *ngIf="products.length === 0">📦 No products yet</div>
+=======
       <div class="list-panel">
         <h2 class="tab-title">
           My Products <span class="count">{{ products.length }}</span>
@@ -224,6 +351,7 @@
         <div class="empty" *ngIf="products.length === 0">
           📦 No products yet
         </div>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
 
         <div class="prod-list">
           <div class="prod-row" *ngFor="let p of products">
@@ -240,8 +368,13 @@
               </div>
             </div>
 
+<<<<<<< HEAD
+            <div class="row-actions">
+              <button class="del-btn edit" (click)="editProduct(p)">✏️</button>
+=======
             <div style="display: flex; flex-direction: column; gap: 8px;">
               <button class="del-btn" (click)="editProduct(p)">✏️</button>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
               <button class="del-btn" (click)="deleteProduct(p.id)">🗑️</button>
             </div>
           </div>
@@ -250,6 +383,57 @@
     </div>
   </div>
 
+<<<<<<< HEAD
+  <div *ngIf="activeTab === 'orders'" class="tab-content">
+    <div class="panel-clear">
+      <div class="section-head">
+        <div>
+          <h2 class="tab-title">Orders</h2>
+          <p class="overview-sub">Manage customer orders and update delivery progress.</p>
+        </div>
+      </div>
+
+      <div class="alert success" *ngIf="successMsg">{{ successMsg }}</div>
+      <div class="alert error" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+      <div class="table-wrap">
+        <table class="dtable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Date</th>
+              <th>Items</th>
+              <th>Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let o of orders">
+              <td><strong>#{{ o.id }}</strong></td>
+              <td class="muted">{{ o.orderDate | date: 'short' }}</td>
+              <td class="muted">{{ o.items.length }}</td>
+              <td class="price">{{ o.totalAmount | number }} DZD</td>
+              <td>
+                <select class="sel status-select" [ngModel]="o.status" (ngModelChange)="changeOrderStatus(o.id, $event)">
+                  <option value="Pending">Pending</option>
+                  <option value="Processing">Processing</option>
+                  <option value="Delivered">Delivered</option>
+                </select>
+              </td>
+            </tr>
+
+            <tr *ngIf="orders.length === 0">
+              <td colspan="5" class="empty-table">No orders yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab === 'profile'" class="tab-content">
+=======
   <!-- ORDERS -->
   <div *ngIf="activeTab === 'orders'" class="tab-content">
     <div class="section-head">
@@ -298,10 +482,21 @@
   <div *ngIf="activeTab === 'profile'" class="tab-content">
     <h2 class="tab-title">🏪 Store Profile</h2>
 
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
     <div class="profile-layout">
       <div class="profile-main-card">
         <div class="profile-hero">
           <div class="profile-avatar">
+<<<<<<< HEAD
+            <img *ngIf="profileLogoPreview" [src]="profileLogoPreview" class="profile-logo-img" />
+            <span *ngIf="!profileLogoPreview">{{ profileInitial }}</span>
+          </div>
+
+          <div class="profile-head-info">
+            <h2 class="profile-store-name">{{ profile.storeName || 'My Store' }}</h2>
+            <div class="profile-owner-line">Owner: {{ profile.fullName || 'Supplier' }}</div>
+            <div class="profile-email-line">{{ profile.email }}</div>
+=======
             <img
               *ngIf="profileLogoPreview"
               [src]="profileLogoPreview"
@@ -324,6 +519,7 @@
             <div class="profile-email-line">
               {{ profile.email }}
             </div>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
 
             <div class="profile-badges">
               <span class="role-chip">🏪 Supplier Store</span>
@@ -332,6 +528,12 @@
           </div>
         </div>
 
+<<<<<<< HEAD
+        <div class="alert success" *ngIf="profileSuccessMsg">{{ profileSuccessMsg }}</div>
+        <div class="alert error" *ngIf="profileErrorMsg">{{ profileErrorMsg }}</div>
+
+        <form [formGroup]="profileForm" (ngSubmit)="saveProfile()" novalidate>
+=======
         <div
           class="alert success"
           *ngIf="profileSuccessMsg"
@@ -353,6 +555,7 @@
           (ngSubmit)="saveProfile()"
           novalidate
         >
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
           <div class="profile-info-grid">
             <div class="fg">
               <label>Owner Name *</label>
@@ -387,16 +590,27 @@
 
           <div class="fg" style="margin-top:14px;">
             <label>Description</label>
+<<<<<<< HEAD
+            <textarea rows="4" formControlName="storeDescription"></textarea>
+=======
             <textarea
               rows="4"
               formControlName="storeDescription"
             ></textarea>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
           </div>
 
           <div class="fg" style="margin-top:14px;">
             <label>Store Logo</label>
 
             <div class="img-upload" (click)="logoInput.click()">
+<<<<<<< HEAD
+              <img *ngIf="profileLogoPreview" [src]="profileLogoPreview" class="img-prev" />
+              <div *ngIf="!profileLogoPreview" class="img-ph">🖼️ Click to upload logo</div>
+            </div>
+
+            <input #logoInput type="file" accept="image/*" style="display:none" (change)="onProfileLogoSelected($event)" />
+=======
               <img
                 *ngIf="profileLogoPreview"
                 [src]="profileLogoPreview"
@@ -415,6 +629,7 @@
               style="display:none"
               (change)="onProfileLogoSelected($event)"
             />
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
 
             <div class="fg" style="margin-top:8px;">
               <label>Or paste Logo URL</label>
@@ -422,6 +637,14 @@
             </div>
           </div>
 
+<<<<<<< HEAD
+          <div class="profile-buttons">
+            <button type="submit" class="btn-sub" [disabled]="isProfileLoading">
+              {{ isProfileLoading ? 'Saving...' : '💾 Save Profile' }}
+            </button>
+
+            <button type="button" class="btn-sub btn-secondary" (click)="resetProfileForm()">
+=======
           <div
             style="
               display:grid;
@@ -448,6 +671,7 @@
               style="background:#444"
               (click)="resetProfileForm()"
             >
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
               Reset
             </button>
           </div>
@@ -497,6 +721,11 @@
           <div class="side-title">Quick Actions</div>
 
           <div class="action-list">
+<<<<<<< HEAD
+            <button class="profile-action-btn" (click)="activeTab='products'">➕ Add Product</button>
+            <button class="profile-action-btn" (click)="activeTab='orders'">📦 Manage Orders</button>
+            <button class="profile-action-btn" (click)="activeTab='overview'">📊 Dashboard</button>
+=======
             <button
               class="profile-action-btn"
               (click)="activeTab='products'"
@@ -517,6 +746,7 @@
             >
               📊 Dashboard
             </button>
+>>>>>>> 909d45caed1b0f0b398fed986f85a1869b5c9470
           </div>
         </div>
       </div>
