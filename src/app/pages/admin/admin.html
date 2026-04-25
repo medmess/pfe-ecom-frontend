@@ -21,26 +21,39 @@
 
   <ng-container *ngIf="!isLoading">
     <div class="stats-grid">
+
       <div class="stat-card">
-        <div class="stat-icon">👥</div>
+        <div class="stat-icon">
+          <img src="/images/55.png" class="state-icon">
+        </div>
         <div class="stat-val">{{ stats.users }}</div>
         <div class="stat-lbl">Total Users</div>
       </div>
+
       <div class="stat-card blue">
-        <div class="stat-icon">🖥️</div>
+        <div class="stat-icon">
+          <img src="/images/31.png" class="state-icon">
+        </div>
         <div class="stat-val">{{ stats.products }}</div>
         <div class="stat-lbl">Products</div>
       </div>
+
       <div class="stat-card green">
-        <div class="stat-icon">📦</div>
+        <div class="stat-icon">
+          <img src="/images/32.png" class="state-icon">
+        </div>
         <div class="stat-val">{{ stats.orders }}</div>
         <div class="stat-lbl">Orders</div>
       </div>
+
       <div class="stat-card gold">
-        <div class="stat-icon">💰</div>
+        <div class="stat-icon">
+          <img src="/images/33.png" class="state-icon">
+        </div>
         <div class="stat-val">{{ stats.revenue | number }} DZD</div>
-        <div class="stat-lbl">Total Revenue</div>
+        <div class="stat-lbl">Revenue</div>
       </div>
+
     </div>
 
     <div class="mini-stats">
