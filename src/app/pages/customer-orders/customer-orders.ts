@@ -21,6 +21,17 @@ interface CustomerOrder {
   items: CustomerOrderItem[];
 }
 
+interface PaymentDto {
+  id: number;
+  orderId: number;
+  amount: number;
+  method: string;
+  status: string;
+  transactionRef?: string | null;
+  createdAt?: string;
+  paidAt?: string | null;
+}
+
 type OrderFilter = 'all' | 'pending' | 'processing' | 'delivered' | 'cancelled';
 
 @Component({
@@ -33,6 +44,7 @@ type OrderFilter = 'all' | 'pending' | 'processing' | 'delivered' | 'cancelled';
 export class CustomerOrdersComponent implements OnInit {
   orders: CustomerOrder[] = [];
   filteredOrders: CustomerOrder[] = [];
+  payments: { [orderId: number]: PaymentDto } = {};
 
   isLoading = false;
   errorMsg = '';
@@ -58,10 +70,10 @@ export class CustomerOrdersComponent implements OnInit {
         const safeOrders = Array.isArray(orders) ? orders : [];
 
         this.orders = [...safeOrders].sort(
-          (a: CustomerOrder, b: CustomerOrder) =>
-            new Date(b.orderDate).getTime() - new Date(a.orderDate).getTime()
+          (a, b) => new Date(b.orderDate).getTime() - new Date(a.orderDate).getTime()
         );
 
+        this.loadPaymentsForOrders();
         this.applyFilters();
         this.isLoading = false;
         this.cdr.detectChanges();
@@ -77,6 +89,22 @@ export class CustomerOrdersComponent implements OnInit {
     });
   }
 
+  private loadPaymentsForOrders(): void {
+    this.payments = {};
+
+    this.orders.forEach(order => {
+      this.http.get<PaymentDto>(`${environment.apiUrl}/Payments/order/${order.id}`).subscribe({
+        next: (payment) => {
+          this.payments[order.id] = payment;
+          this.cdr.detectChanges();
+        },
+        error: () => {
+          // Some old orders may not have payment yet, so ignore silently.
+        }
+      });
+    });
+  }
+
   applyFilters(): void {
     const value = this.search.trim().toLowerCase();
 
@@ -87,14 +115,20 @@ export class CustomerOrdersComponent implements OnInit {
         this.statusFilter === 'all' || status === this.statusFilter;
 
       const itemsText =
-        order.items?.map((item: CustomerOrderItem) => item.productName).join(' ').toLowerCase() || '';
+        order.items?.map((item) => item.productName).join(' ').toLowerCase() || '';
+
+      const payment = this.payments[order.id];
+      const paymentText = payment
+        ? `${payment.method} ${payment.status} ${payment.transactionRef || ''}`.toLowerCase()
+        : '';
 
       const matchesSearch =
         !value ||
         `#${order.id}`.toLowerCase().includes(value) ||
         order.id.toString().includes(value) ||
         status.includes(value) ||
-        itemsText.includes(value);
+        itemsText.includes(value) ||
+        paymentText.includes(value);
 
       return matchesStatus && matchesSearch;
     });
@@ -111,6 +145,45 @@ export class CustomerOrdersComponent implements OnInit {
 
   trackByOrderId(_: number, order: CustomerOrder): number {
     return order.id;
+  }
+
+  getPayment(orderId: number): PaymentDto | null {
+    return this.payments[orderId] || null;
+  }
+
+  getPaymentLabel(orderId: number): string {
+    const payment = this.getPayment(orderId);
+
+    if (!payment) return 'No payment info';
+
+    const method = this.formatPaymentMethod(payment.method);
+    return `${method} - ${payment.status}`;
+  }
+
+  formatPaymentMethod(method: string): string {
+    switch (method) {
+      case 'Edahabia':
+        return 'Edahabia';
+      case 'CCP':
+        return 'CCP';
+      case 'CashOnDelivery':
+        return 'Cash on Delivery';
+      default:
+        return method || 'Unknown';
+    }
+  }
+
+  getPaymentClass(orderId: number): string {
+    const payment = this.getPayment(orderId);
+
+    if (!payment) return 'payment-pill unknown';
+
+    const status = (payment.status || '').toLowerCase();
+
+    if (status === 'paid') return 'payment-pill paid';
+    if (status === 'failed') return 'payment-pill failed';
+
+    return 'payment-pill pending';
   }
 
   get totalOrders(): number {

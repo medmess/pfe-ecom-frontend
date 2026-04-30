@@ -9,6 +9,7 @@ import { DashboardComponent } from './pages/dashboard/dashboard';
 import { CustomerOrdersComponent } from './pages/customer-orders/customer-orders';
 import { SupplierDashboardComponent } from './pages/supplier-dashboard/supplier-dashboard';
 import { ProductsComponent } from './pages/dashboard/products/products';
+import { PaymentComponent } from './pages/payment/payment.component';
 import { adminGuard, supplierGuard, customerGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
@@ -32,6 +33,11 @@ export const routes: Routes = [
     component: CustomerOrdersComponent,
     canActivate: [customerGuard]
   },
+  {
+    path: 'payment/:orderId',
+    component: PaymentComponent,
+    canActivate: [customerGuard]
+  },
 
   // Supplier
   {
@@ -39,7 +45,6 @@ export const routes: Routes = [
     component: SupplierDashboardComponent,
     canActivate: [supplierGuard]
   },
- 
 
   // Admin
   {

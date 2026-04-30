@@ -26,7 +26,7 @@ interface OrderDto {
   standalone: true,
   imports: [CommonModule, FormsModule, NavbarComponent],
   templateUrl: './admin-orders.html',
-  styleUrls: ['../../admin.css']
+  styleUrls: ['./admin-orders.css']
 })
 export class AdminOrdersComponent implements OnInit {
   orders: OrderDto[] = [];

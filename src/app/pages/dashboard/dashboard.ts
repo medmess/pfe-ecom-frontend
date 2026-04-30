@@ -1,5 +1,6 @@
 import { Component, HostListener, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 
 import { AuthService } from '../../services/auth.service';
@@ -53,7 +54,7 @@ interface CartItem {
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, FormsModule, RouterModule],
   templateUrl: './dashboard.html',
   styleUrls: ['./dashboard.css']
 })
@@ -99,13 +100,13 @@ export class DashboardComponent implements OnInit {
   ];
 
   categories: DashboardCategory[] = [
-    { icon: '🎮', name: 'GPU', count: 0, slug: 'gpu' },
-    { icon: '🖥️', name: 'CPU', count: 0, slug: 'cpu' },
-    { icon: '💾', name: 'RAM', count: 0, slug: 'ram' },
-    { icon: '💿', name: 'Storage', count: 0, slug: 'storage' },
-    { icon: '⌨️', name: 'Keyboard', count: 0, slug: 'keyboard' },
-    { icon: '🖱️', name: 'Mouse', count: 0, slug: 'mouse' },
-    { icon: '📺', name: 'Monitor', count: 0, slug: 'monitor' },
+    { icon: '🎮', name: 'GPU',         count: 0, slug: 'gpu'         },
+    { icon: '🖥️', name: 'CPU',         count: 0, slug: 'cpu'         },
+    { icon: '💾', name: 'RAM',         count: 0, slug: 'ram'         },
+    { icon: '💿', name: 'Storage',     count: 0, slug: 'storage'     },
+    { icon: '⌨️', name: 'Keyboard',    count: 0, slug: 'keyboard'    },
+    { icon: '🖱️', name: 'Mouse',       count: 0, slug: 'mouse'       },
+    { icon: '📺', name: 'Monitor',     count: 0, slug: 'monitor'     },
     { icon: '🧩', name: 'Accessories', count: 0, slug: 'accessories' }
   ];
 
@@ -142,7 +143,6 @@ export class DashboardComponent implements OnInit {
 
   loadUser(): void {
     const current = this.auth.user;
-
     if (!current) return;
 
     const displayName = current.fullName || current.email || 'Customer';
@@ -155,7 +155,7 @@ export class DashboardComponent implements OnInit {
   }
 
   loadProducts(): void {
-    this.productService.getMyProducts().subscribe({
+    this.productService.getProducts().subscribe({
       next: (data: any[]) => {
         const products: any[] = Array.isArray(data) ? data : [];
 
@@ -171,17 +171,8 @@ export class DashboardComponent implements OnInit {
           stockQuantity: Number(p.stockQuantity || 0),
           imageUrl: p.imageUrl || this.getFallbackImage(p.name),
           description: p.description || 'No description available.',
-          storeName:
-            p.storeName ||
-            p.supplierStoreName ||
-            p.supplierName ||
-            p.brand ||
-            'Trusted Seller',
-          storeLogoUrl:
-            p.storeLogoUrl ||
-            p.supplierLogoUrl ||
-            p.logoUrl ||
-            ''
+          storeName: p.storeName || p.supplierStoreName || p.supplierName || p.brand || 'Trusted Seller',
+          storeLogoUrl: p.storeLogoUrl || p.supplierLogoUrl || p.logoUrl || ''
         }));
 
         this.updateCategoryCounts(products);
@@ -196,7 +187,6 @@ export class DashboardComponent implements OnInit {
         const safeOrders: any[] = Array.isArray(orders) ? orders : [];
 
         this.stats.totalOrders = safeOrders.length;
-
         this.stats.inTransit = safeOrders.filter((x: any) => {
           const status = this.normalizeStatus(x?.status);
           return status === 'Pending' || status === 'Processing';
@@ -225,45 +215,20 @@ export class DashboardComponent implements OnInit {
     const name = String(product?.name || '').toLowerCase();
 
     if (category === slug) return true;
-
-    if (slug === 'cpu') {
-      return category.includes('cpu') || name.includes('ryzen') || name.includes('intel');
-    }
-
-    if (slug === 'gpu') {
-      return category.includes('gpu') || name.includes('rtx') || name.includes('gtx') || name.includes('radeon');
-    }
-
-    if (slug === 'ram') {
-      return category.includes('ram') || name.includes('ddr4') || name.includes('ddr5');
-    }
-
-    if (slug === 'storage') {
-      return category.includes('storage') || name.includes('ssd') || name.includes('nvme') || name.includes('hdd');
-    }
-
-    if (slug === 'keyboard') {
-      return category.includes('keyboard') || name.includes('keyboard');
-    }
-
-    if (slug === 'mouse') {
-      return category.includes('mouse') || name.includes('mouse');
-    }
-
-    if (slug === 'monitor') {
-      return category.includes('monitor') || name.includes('monitor');
-    }
-
-    if (slug === 'accessories') {
-      return category.includes('accessories') || category.includes('accessory');
-    }
+    if (slug === 'cpu')         return category.includes('cpu')      || name.includes('ryzen')   || name.includes('intel');
+    if (slug === 'gpu')         return category.includes('gpu')      || name.includes('rtx')     || name.includes('gtx') || name.includes('radeon');
+    if (slug === 'ram')         return category.includes('ram')      || name.includes('ddr4')    || name.includes('ddr5');
+    if (slug === 'storage')     return category.includes('storage')  || name.includes('ssd')     || name.includes('nvme') || name.includes('hdd');
+    if (slug === 'keyboard')    return category.includes('keyboard') || name.includes('keyboard');
+    if (slug === 'mouse')       return category.includes('mouse')    || name.includes('mouse');
+    if (slug === 'monitor')     return category.includes('monitor')  || name.includes('monitor');
+    if (slug === 'accessories') return category.includes('accessories') || category.includes('accessory');
 
     return false;
   }
 
   getBadge(product: any): string | null {
     const stock = Number(product?.stockQuantity ?? 0);
-
     if (stock <= 0) return 'Out of stock';
     if (stock <= 3) return 'Low stock';
     return 'Available';
@@ -271,7 +236,6 @@ export class DashboardComponent implements OnInit {
 
   getBadgeClass(product: any): string {
     const stock = Number(product?.stockQuantity ?? 0);
-
     if (stock <= 0) return 'badge-red';
     if (stock <= 3) return 'badge-orange';
     return 'badge-blue';
@@ -279,42 +243,28 @@ export class DashboardComponent implements OnInit {
 
   normalizeStatus(status: string | null | undefined): string {
     const value = String(status || '').toLowerCase().trim();
-
-    if (value === 'delivered') return 'Delivered';
-    if (value === 'processing') return 'Processing';
-    if (value === 'pending') return 'Pending';
+    if (value === 'delivered')                         return 'Delivered';
+    if (value === 'processing')                        return 'Processing';
+    if (value === 'pending')                           return 'Pending';
     if (value === 'cancelled' || value === 'canceled') return 'Cancelled';
-
     return status || 'Pending';
   }
 
   formatOrderId(id: unknown): string {
-    if (id === null || id === undefined || id === '') {
-      return '#ORD-00000';
-    }
-
+    if (id === null || id === undefined || id === '') return '#ORD-00000';
     return `#ORD-${String(id).padStart(5, '0')}`;
   }
 
   formatItems(items: any): string {
-    if (!Array.isArray(items) || items.length === 0) {
-      return 'No items';
-    }
-
-    if (items.length === 1) {
-      return items[0]?.productName || '1 item';
-    }
-
+    if (!Array.isArray(items) || items.length === 0) return 'No items';
+    if (items.length === 1) return items[0]?.productName || '1 item';
     return `${items.length} item(s)`;
   }
 
   formatDate(value: unknown): string {
     if (!value) return '-';
-
     const date = new Date(String(value));
-
     if (isNaN(date.getTime())) return '-';
-
     return date.toLocaleDateString();
   }
 
@@ -326,13 +276,8 @@ export class DashboardComponent implements OnInit {
     return `https://placehold.co/600x400?text=${encodeURIComponent(name || 'Product')}`;
   }
 
-  toggleUserMenu(): void {
-    this.showUserMenu = !this.showUserMenu;
-  }
-
-  toggleNotifications(): void {
-    this.hasNotifications = false;
-  }
+  toggleUserMenu(): void  { this.showUserMenu = !this.showUserMenu; }
+  toggleNotifications(): void { this.hasNotifications = false; }
 
   toggleCart(): void {
     this.showCart = !this.showCart;
@@ -343,8 +288,7 @@ export class DashboardComponent implements OnInit {
     try {
       const raw = localStorage.getItem('cart');
       this.cartItems = raw ? JSON.parse(raw) as CartItem[] : [];
-    } catch (error) {
-      console.log(error);
+    } catch {
       this.cartItems = [];
     }
   }
@@ -354,25 +298,16 @@ export class DashboardComponent implements OnInit {
   }
 
   browseCategory(cat: DashboardCategory): void {
-    this.router.navigate(['/products'], {
-      queryParams: { category: cat.slug }
-    });
+    this.router.navigate(['/products'], { queryParams: { category: cat.slug } });
   }
 
   addToCart(product: DashboardProduct): void {
     const existing = this.cartItems.find((x: CartItem) => x.id === product.id);
-
     if (existing) {
       existing.qty++;
     } else {
-      this.cartItems.push({
-        id: product.id,
-        name: product.name,
-        price: product.price,
-        qty: 1
-      });
+      this.cartItems.push({ id: product.id, name: product.name, price: product.price, qty: 1 });
     }
-
     this.saveCart();
     this.showCart = true;
     this.checkoutError = '';
@@ -385,12 +320,7 @@ export class DashboardComponent implements OnInit {
 
   decrease(item: CartItem): void {
     item.qty--;
-
-    if (item.qty <= 0) {
-      this.removeItem(item);
-      return;
-    }
-
+    if (item.qty <= 0) { this.removeItem(item); return; }
     this.saveCart();
   }
 
@@ -406,9 +336,7 @@ export class DashboardComponent implements OnInit {
   }
 
   checkout(): void {
-    if (this.cartItems.length === 0 || this.isCheckingOut) {
-      return;
-    }
+    if (this.cartItems.length === 0 || this.isCheckingOut) return;
 
     this.checkoutError = '';
     this.isCheckingOut = true;
@@ -421,16 +349,22 @@ export class DashboardComponent implements OnInit {
     };
 
     this.orderService.createOrder(payload).subscribe({
-      next: () => {
+      next: (order: any) => {
+        const orderId = order?.id;
+
+        if (!orderId) {
+          this.isCheckingOut = false;
+          this.checkoutError = 'Order created but ID was not returned.';
+          return;
+        }
+
         this.clearCart();
         this.showCart = false;
         this.isCheckingOut = false;
-        this.loadOrders();
-        this.loadProducts();
-        this.router.navigate(['/orders']);
+
+        this.router.navigate(['/payment', orderId]);
       },
       error: (err: any) => {
-        console.log(err);
         this.isCheckingOut = false;
         this.checkoutError =
           err?.error?.message ||
@@ -441,14 +375,12 @@ export class DashboardComponent implements OnInit {
 
   getStatusClass(status: string): string {
     const normalized = this.normalizeStatus(status);
-
     const map: Record<string, string> = {
-      Delivered: 'status-delivered',
+      Delivered:  'status-delivered',
       Processing: 'status-processing',
-      Pending: 'status-processing',
-      Cancelled: 'status-cancelled'
+      Pending:    'status-processing',
+      Cancelled:  'status-cancelled'
     };
-
     return map[normalized] || '';
   }
 
@@ -459,7 +391,6 @@ export class DashboardComponent implements OnInit {
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: MouseEvent): void {
     const target = event.target as HTMLElement;
-
     if (!target.closest('.user-menu-wrapper')) {
       this.showUserMenu = false;
     }

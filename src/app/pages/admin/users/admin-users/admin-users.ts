@@ -13,7 +13,7 @@ import { environment } from '../../../../../environments/environment';
   standalone: true,
   imports: [CommonModule, FormsModule, RouterModule, NavbarComponent],
   templateUrl: './admin-users.html',
-  styleUrls: ['../../admin.css']
+  styleUrls: ['./admin-users.css']
 })
 export class AdminUsersComponent implements OnInit {
   users: any[] = [];

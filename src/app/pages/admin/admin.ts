@@ -92,7 +92,7 @@ export class AdminComponent implements OnInit {
 
     forkJoin({
       users: this.http.get<AdminUser[]>(`${environment.apiUrl}/Admin/users`),
-      products: this.http.get<ProductDto[]>(`${environment.apiUrl}/Products`),
+      products: this.http.get<ProductDto[]>(`${environment.apiUrl}/Products/mine`),
       orders: this.http.get<OrderDto[]>(`${environment.apiUrl}/Orders`)
     }).subscribe({
       next: ({ users, products, orders }) => {

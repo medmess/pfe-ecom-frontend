@@ -78,7 +78,7 @@ export class ProductsComponent implements OnInit {
     this.isLoading = true;
     this.errorMsg = '';
 
-    this.productService.getMyProducts().subscribe({
+    this.productService.getProducts().subscribe({
       next: (data: Product[]) => {
         const safeData = Array.isArray(data) ? data : [];
 

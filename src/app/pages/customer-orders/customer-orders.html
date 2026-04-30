@@ -3,7 +3,7 @@
     <header class="page-header">
       <div>
         <h1 class="page-title">📦 My <span>Orders</span></h1>
-        <p class="page-sub">Track your purchases, review items, and follow each order status.</p>
+        <p class="page-sub">Track your purchases, review items, payment status, and order status.</p>
       </div>
       <a routerLink="/products" class="shop-btn">Continue shopping</a>
     </header>
@@ -45,7 +45,7 @@
           [(ngModel)]="search"
           (input)="applyFilters()"
           class="search-input"
-          placeholder="Search by order number, status, or product..."
+          placeholder="Search by order number, status, product, or payment..."
         />
       </div>
 
@@ -98,6 +98,12 @@
               <span>•</span>
               <span>{{ getItemCount(order) }} item(s)</span>
             </div>
+
+            <div class="payment-info">
+              <span [ngClass]="getPaymentClass(order.id)">
+                💳 {{ getPaymentLabel(order.id) }}
+              </span>
+            </div>
           </div>
 
           <div class="order-right">
@@ -122,6 +128,31 @@
         </div>
 
         <div class="order-items" *ngIf="expandedOrderId === order.id">
+          <div class="payment-details" *ngIf="getPayment(order.id) as payment">
+            <h4>Payment details</h4>
+            <div class="payment-grid">
+              <div>
+                <span>Method</span>
+                <strong>{{ formatPaymentMethod(payment.method) }}</strong>
+              </div>
+
+              <div>
+                <span>Status</span>
+                <strong>{{ payment.status }}</strong>
+              </div>
+
+              <div>
+                <span>Amount</span>
+                <strong>{{ payment.amount | number }} DZD</strong>
+              </div>
+
+              <div>
+                <span>Reference</span>
+                <strong>{{ payment.transactionRef || '—' }}</strong>
+              </div>
+            </div>
+          </div>
+
           <div class="items-header">
             <span>Product</span>
             <span>Qty</span>

@@ -22,7 +22,7 @@ interface ProductDto {
   standalone: true,
   imports: [CommonModule, FormsModule, RouterModule, NavbarComponent],
   templateUrl: './admin-products.html',
-  styleUrls: ['../../admin.css']
+  styleUrls: ['./admin-products.css']
 })
 export class AdminProductsComponent implements OnInit {
   products: ProductDto[] = [];
@@ -67,7 +67,7 @@ export class AdminProductsComponent implements OnInit {
     this.isLoading = true;
     this.errorMsg = '';
 
-    this.http.get<ProductDto[]>(`${environment.apiUrl}/Products`).subscribe({
+    this.http.get<ProductDto[]>(`${environment.apiUrl}/Products/mine`).subscribe({
       next: (products) => {
         this.products = Array.isArray(products) ? products : [];
         this.filter();

@@ -105,6 +105,24 @@ export interface Order {
   status: string;
   items: OrderItem[];
 }
+// ── Payment ───────────────────────────────────────────────
+export type PaymentMethod = 'Edahabia' | 'CCP' | 'CashOnDelivery';
+export type PaymentStatus = 'Pending' | 'Paid' | 'Failed';
+
+export interface Payment {
+  id: number;
+  orderId: number;
+  amount: number;
+  method: PaymentMethod;
+  status: PaymentStatus;
+  transactionRef?: string | null;
+  createdAt: string;
+  paidAt?: string | null;
+}
+
+export interface CreatePaymentRequest {
+  method: PaymentMethod;
+}
 
 // ── Supplier Profile ──────────────────────────────────────
 export interface SupplierProfile {
