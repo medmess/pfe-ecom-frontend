@@ -4,9 +4,11 @@ import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../../environments/environment';
+import { OrderService } from '../../services/order.service';
+import { PaymentService } from '../../services/payment.service';
 
-interface CustomerOrderItem {
-  productId: number;
+// ── Interfaces ────────────────────────────────────────────────
+interface OrderItem {
   productName: string;
   quantity: number;
   unitPrice: number;
@@ -14,25 +16,19 @@ interface CustomerOrderItem {
 
 interface CustomerOrder {
   id: number;
-  userId: string;
   orderDate: string;
-  totalAmount: number;
   status: string;
-  items: CustomerOrderItem[];
+  totalAmount: number;
+  items: OrderItem[];
 }
 
-interface PaymentDto {
-  id: number;
+interface Payment {
   orderId: number;
-  amount: number;
   method: string;
   status: string;
-  transactionRef?: string | null;
-  createdAt?: string;
-  paidAt?: string | null;
+  amount: number;
+  transactionRef?: string;
 }
-
-type OrderFilter = 'all' | 'pending' | 'processing' | 'delivered' | 'cancelled';
 
 @Component({
   selector: 'app-customer-orders',
@@ -42,18 +38,22 @@ type OrderFilter = 'all' | 'pending' | 'processing' | 'delivered' | 'cancelled';
   styleUrl: './customer-orders.css'
 })
 export class CustomerOrdersComponent implements OnInit {
+
   orders: CustomerOrder[] = [];
   filteredOrders: CustomerOrder[] = [];
-  payments: { [orderId: number]: PaymentDto } = {};
+  payments: Map<number, Payment> = new Map();
 
   isLoading = false;
   errorMsg = '';
+
   search = '';
-  statusFilter: OrderFilter = 'all';
+  statusFilter = 'all';
   expandedOrderId: number | null = null;
 
   constructor(
     private http: HttpClient,
+    private orderService: OrderService,
+    private paymentService: PaymentService,
     private cdr: ChangeDetectorRef
   ) {}
 
@@ -61,84 +61,101 @@ export class CustomerOrdersComponent implements OnInit {
     this.loadOrders();
   }
 
+  // ── Computed counts ───────────────────────────────────────────
+  get totalOrders(): number {
+    return this.orders.length;
+  }
+
+  get pendingCount(): number {
+    return this.orders.filter(o => this.normalizeStatus(o.status) === 'pending').length;
+  }
+
+  get processingCount(): number {
+    return this.orders.filter(o => this.normalizeStatus(o.status) === 'processing').length;
+  }
+
+  get deliveredCount(): number {
+    return this.orders.filter(o => this.normalizeStatus(o.status) === 'delivered').length;
+  }
+
+  get cancelledCount(): number {
+    return this.orders.filter(o => this.normalizeStatus(o.status) === 'cancelled').length;
+  }
+
+  get totalSpent(): number {
+    return this.orders
+      .filter(o => this.normalizeStatus(o.status) !== 'cancelled')
+      .reduce((sum, o) => sum + o.totalAmount, 0);
+  }
+
+  // ── Load orders ───────────────────────────────────────────────
   loadOrders(): void {
     this.isLoading = true;
     this.errorMsg = '';
 
-    this.http.get<CustomerOrder[]>(`${environment.apiUrl}/Orders`).subscribe({
-      next: (orders: CustomerOrder[]) => {
-        const safeOrders = Array.isArray(orders) ? orders : [];
-
-        this.orders = [...safeOrders].sort(
-          (a, b) => new Date(b.orderDate).getTime() - new Date(a.orderDate).getTime()
-        );
-
-        this.loadPaymentsForOrders();
+    // ✅ uses getOrders() — the method that exists in your OrderService
+    this.orderService.getOrders().subscribe({
+      next: (data: any[]) => {
+        this.orders = Array.isArray(data) ? data : [];
         this.applyFilters();
+        this.loadPaymentsForOrders();
         this.isLoading = false;
         this.cdr.detectChanges();
       },
       error: (err: any) => {
         this.isLoading = false;
-        this.errorMsg =
-          err?.error?.message ||
-          err?.error ||
-          'Failed to load your orders.';
+        this.errorMsg = err?.error?.message || 'Failed to load orders.';
         this.cdr.detectChanges();
       }
     });
   }
 
-  private loadPaymentsForOrders(): void {
-    this.payments = {};
-
+  // ── Load payments per order ───────────────────────────────────
+  loadPaymentsForOrders(): void {
     this.orders.forEach(order => {
-      this.http.get<PaymentDto>(`${environment.apiUrl}/Payments/order/${order.id}`).subscribe({
-        next: (payment) => {
-          this.payments[order.id] = payment;
-          this.cdr.detectChanges();
+      // ✅ uses getPaymentByOrder(orderId) — the method that exists in your PaymentService
+      this.paymentService.getPaymentByOrder(order.id).subscribe({
+        next: (payment: any) => {
+          if (payment) {
+            this.payments.set(order.id, payment);
+            this.cdr.detectChanges();
+          }
         },
         error: () => {
-          // Some old orders may not have payment yet, so ignore silently.
+          // payment not found for this order — silently ignore
         }
       });
     });
   }
 
+  // ── Filters ───────────────────────────────────────────────────
   applyFilters(): void {
-    const value = this.search.trim().toLowerCase();
+    const term = this.search.trim().toLowerCase();
 
-    this.filteredOrders = this.orders.filter((order: CustomerOrder) => {
+    this.filteredOrders = this.orders.filter(order => {
       const status = this.normalizeStatus(order.status);
 
       const matchesStatus =
         this.statusFilter === 'all' || status === this.statusFilter;
 
-      const itemsText =
-        order.items?.map((item) => item.productName).join(' ').toLowerCase() || '';
-
-      const payment = this.payments[order.id];
-      const paymentText = payment
-        ? `${payment.method} ${payment.status} ${payment.transactionRef || ''}`.toLowerCase()
-        : '';
-
       const matchesSearch =
-        !value ||
-        `#${order.id}`.toLowerCase().includes(value) ||
-        order.id.toString().includes(value) ||
-        status.includes(value) ||
-        itemsText.includes(value) ||
-        paymentText.includes(value);
+        !term ||
+        String(order.id).includes(term) ||
+        order.status.toLowerCase().includes(term) ||
+        (order.items || []).some(i =>
+          i.productName.toLowerCase().includes(term)
+        );
 
       return matchesStatus && matchesSearch;
     });
   }
 
-  setStatusFilter(filter: OrderFilter): void {
+  setStatusFilter(filter: string): void {
     this.statusFilter = filter;
     this.applyFilters();
   }
 
+  // ── UI helpers ────────────────────────────────────────────────
   toggleDetails(orderId: number): void {
     this.expandedOrderId = this.expandedOrderId === orderId ? null : orderId;
   }
@@ -147,129 +164,98 @@ export class CustomerOrdersComponent implements OnInit {
     return order.id;
   }
 
-  getPayment(orderId: number): PaymentDto | null {
-    return this.payments[orderId] || null;
-  }
-
-  getPaymentLabel(orderId: number): string {
-    const payment = this.getPayment(orderId);
-
-    if (!payment) return 'No payment info';
-
-    const method = this.formatPaymentMethod(payment.method);
-    return `${method} - ${payment.status}`;
-  }
-
-  formatPaymentMethod(method: string): string {
-    switch (method) {
-      case 'Edahabia':
-        return 'Edahabia';
-      case 'CCP':
-        return 'CCP';
-      case 'CashOnDelivery':
-        return 'Cash on Delivery';
-      default:
-        return method || 'Unknown';
-    }
-  }
-
-  getPaymentClass(orderId: number): string {
-    const payment = this.getPayment(orderId);
-
-    if (!payment) return 'payment-pill unknown';
-
-    const status = (payment.status || '').toLowerCase();
-
-    if (status === 'paid') return 'payment-pill paid';
-    if (status === 'failed') return 'payment-pill failed';
-
-    return 'payment-pill pending';
-  }
-
-  get totalOrders(): number {
-    return this.orders.length;
-  }
-
-  get pendingCount(): number {
-    return this.countBy('pending');
-  }
-
-  get processingCount(): number {
-    return this.countBy('processing');
-  }
-
-  get deliveredCount(): number {
-    return this.countBy('delivered');
-  }
-
-  get cancelledCount(): number {
-    return this.countBy('cancelled');
-  }
-
-  get totalSpent(): number {
-    return this.orders.reduce(
-      (sum: number, order: CustomerOrder) => sum + (order.totalAmount || 0),
-      0
-    );
-  }
-
-  countBy(type: OrderFilter): number {
-    return this.orders.filter(
-      (order: CustomerOrder) => this.normalizeStatus(order.status) === type
-    ).length;
-  }
-
-  getStatusClass(status: string): string {
-    return 'status-pill status ' + this.normalizeStatus(status);
-  }
-
   getItemCount(order: CustomerOrder): number {
-    return order.items?.reduce(
-      (sum: number, item: CustomerOrderItem) => sum + item.quantity,
-      0
-    ) || 0;
+    return (order.items || []).reduce((sum, i) => sum + i.quantity, 0);
   }
 
   getItemsPreview(order: CustomerOrder): string {
     if (!order.items?.length) return 'No items';
-
-    const names = order.items
-      .slice(0, 2)
-      .map((item: CustomerOrderItem) => item.productName);
-
-    const remaining = order.items.length - names.length;
-
-    return remaining > 0
-      ? `${names.join(' • ')} +${remaining} more`
-      : names.join(' • ');
+    const names = order.items.slice(0, 2).map(i => i.productName);
+    const extra = order.items.length > 2 ? ` +${order.items.length - 2} more` : '';
+    return names.join(', ') + extra;
   }
 
-  isStepDone(order: CustomerOrder, step: 'pending' | 'processing' | 'delivered'): boolean {
+  getStatusClass(status: string): string {
+    return 'status ' + this.normalizeStatus(status);
+  }
+
+  getPayment(orderId: number): Payment | undefined {
+    return this.payments.get(orderId);
+  }
+
+  getPaymentLabel(orderId: number): string {
+    const p = this.getPayment(orderId);
+    if (!p) return 'No payment info';
+    return `${this.formatPaymentMethod(p.method)} — ${p.status}`;
+  }
+
+  getPaymentClass(orderId: number): string {
+    const p = this.getPayment(orderId);
+    if (!p) return 'payment-unknown';
+    const s = (p.status || '').toLowerCase();
+    if (s === 'paid')    return 'payment-paid';
+    if (s === 'pending') return 'payment-pending';
+    return 'payment-unknown';
+  }
+
+  formatPaymentMethod(method: string): string {
+    const map: Record<string, string> = {
+      cash:      'Cash on delivery',
+      card:      'Credit / Debit card',
+      ccp:       'CCP transfer',
+      baridimob: 'BaridiMob'
+    };
+    return map[(method || '').toLowerCase()] ?? method;
+  }
+
+  isStepDone(order: CustomerOrder, step: string): boolean {
+    const flow = ['pending', 'processing', 'shipping', 'delivered'];
+    const current = this.normalizeStatus(order.status);
+    return flow.indexOf(current) >= flow.indexOf(step);
+  }
+
+  // ── ✅ Cancel / Return ────────────────────────────────────────
+  canCancel(order: CustomerOrder): boolean {
     const status = this.normalizeStatus(order.status);
-
-    if (step === 'pending') {
-      return status === 'pending' || status === 'processing' || status === 'delivered';
-    }
-
-    if (step === 'processing') {
-      return status === 'processing' || status === 'delivered';
-    }
-
-    if (step === 'delivered') {
-      return status === 'delivered';
-    }
-
-    return false;
+    return status === 'pending' || status === 'processing';
   }
 
-  private normalizeStatus(status: string): OrderFilter {
-    const value = (status || '').trim().toLowerCase();
+  canReturn(order: CustomerOrder): boolean {
+    const status = this.normalizeStatus(order.status);
+    return status === 'delivered';
+  }
 
-    if (value.includes('deliver')) return 'delivered';
-    if (value.includes('process')) return 'processing';
-    if (value.includes('cancel')) return 'cancelled';
-    if (value.includes('pend')) return 'pending';
+  cancelOrder(orderId: number): void {
+    if (!confirm('Are you sure you want to cancel this order?')) return;
 
-    return 'pending';
+    this.http
+      .post(`${environment.apiUrl}/Orders/${orderId}/cancel`, {})
+      .subscribe({
+        next: () => this.loadOrders(),
+        error: () => alert('Failed to cancel order. Please try again.')
+      });
+  }
+
+  returnOrder(orderId: number): void {
+    if (!confirm('Do you want to request a return for this order?')) return;
+
+    this.http
+      .post(`${environment.apiUrl}/Orders/${orderId}/return`, {})
+      .subscribe({
+        next: () => this.loadOrders(),
+        error: () => alert('Failed to submit return request. Please try again.')
+      });
+  }
+
+  // ── Private ───────────────────────────────────────────────────
+  private normalizeStatus(status: string): string {
+    const s = (status || '').toLowerCase().trim();
+    if (s.includes('pending'))  return 'pending';
+    if (s.includes('process'))  return 'processing';
+    if (s.includes('ship'))     return 'shipping';
+    if (s.includes('deliver'))  return 'delivered';
+    if (s.includes('cancel'))   return 'cancelled';
+    if (s.includes('return'))   return 'returned';
+    return s;
   }
 }

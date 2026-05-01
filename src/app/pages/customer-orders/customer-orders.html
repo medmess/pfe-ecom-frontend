@@ -127,6 +127,23 @@
           </button>
         </div>
 
+        <!-- ✅ NEW: Cancel / Return actions -->
+        <div class="order-actions">
+          <button
+            class="cancel-btn"
+            *ngIf="canCancel(order)"
+            (click)="cancelOrder(order.id)">
+            ❌ Cancel
+          </button>
+
+          <button
+            class="return-btn"
+            *ngIf="canReturn(order)"
+            (click)="returnOrder(order.id)">
+            🔄 Return
+          </button>
+        </div>
+
         <div class="order-items" *ngIf="expandedOrderId === order.id">
           <div class="payment-details" *ngIf="getPayment(order.id) as payment">
             <h4>Payment details</h4>
